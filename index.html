@@ -90,25 +90,6 @@ nav a {
 }
 nav a:hover { color: var(--white); background: rgba(29,158,117,0.15); }
 nav a.active { color: var(--teal); font-weight: 700; }
-.nav-external {
-  color: var(--amber) !important;
-  border-left: 1px solid var(--border);
-  margin-left: 0.5rem;
-  padding-left: 0.85rem !important;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.nav-external:hover { color: var(--white) !important; background: rgba(239,159,39,0.15) !important; }
-@media (max-width: 860px) {
-  .nav-external {
-    border-left: none;
-    border-top: 1px solid var(--teal);
-    margin-left: 0;
-    padding-left: 1.5rem !important;
-    color: var(--amber) !important;
-    font-weight: 700 !important;
-  }
-}
 /* Hamburger button — hidden on desktop */
 .nav-toggle {
   display: none;
@@ -567,10 +548,8 @@ footer strong { color: var(--teal); }
       <a href="#supplements">Supplements</a>
       <a href="#camp">Camp Guide</a>
       <a href="#appetite">Appetite</a>
+      <a href="https://mckinnont86.github.io/gmac_fitness" target="_blank" style="color:var(--amber);border-left:1px solid var(--border);margin-left:0.3rem;padding-left:0.9rem;">🏋 McLifts 2026</a>
     </div>
-    <a href="https://mckinnont86.github.io/gmac_fitness" target="_blank" class="nav-external">
-      🏋 McLifts 2026
-    </a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
     </button>
