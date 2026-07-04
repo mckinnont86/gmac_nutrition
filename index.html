@@ -50,41 +50,93 @@ nav {
   background: rgba(5,50,66,0.97);
   backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--teal);
-  padding: 0 1.5rem;
+}
+.nav-inner {
   display: flex;
   align-items: center;
-  gap: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+  padding: 0 1.5rem;
 }
-nav::-webkit-scrollbar { display: none; }
 .nav-logo {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
   font-size: 1rem;
   color: var(--teal);
   white-space: nowrap;
-  margin-right: 1rem;
-  padding: 0.75rem 0;
+  padding: 0.6rem 0;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   flex-shrink: 0;
+  margin-right: 1rem;
+}
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.6rem 0;
+  margin-left: auto;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-s);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 1;
 }
 nav a {
   color: var(--text-s);
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.85rem 0.85rem;
+  padding: 0.55rem 0.65rem;
   white-space: nowrap;
-  flex-shrink: 0;
-  transition: color 0.2s;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
+  transition: color 0.2s, background 0.2s;
+  border-radius: 4px;
 }
-nav a:hover { color: var(--white); border-bottom-color: var(--teal); }
+nav a:hover { color: var(--white); background: rgba(29,158,117,0.15); }
+nav a.active { color: var(--teal); font-weight: 700; }
+@media (max-width: 900px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: rgba(5,50,66,0.98);
+    border-top: 1px solid var(--border);
+    border-bottom: 2px solid var(--teal);
+    padding: 0.4rem 0;
+    z-index: 200;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .nav-links.open { display: flex; }
+  nav a {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.88rem;
+    white-space: normal;
+  }
+  nav a:last-child { border-bottom: none; }
+}
 
 /* ── HERO ── */
 .hero {
@@ -469,22 +521,29 @@ footer strong { color: var(--teal); }
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">Athlete Nutrition</div>
-    <a href="#overview">Overview</a>
-  <a href="#meal-plan">Meal Plan</a>
-  <a href="#hydration">Hydration</a>
-  <a href="#sleep">Sleep</a>
-  <a href="#xc-morning">Morning XC</a>
-  <a href="#morning-lifting">Morning Lifting</a>
-  <a href="#competition-days">Race &amp; Match Days</a>
-  <a href="#breakfast">Breakfast</a>
-  <a href="#lunch">Lunch</a>
-  <a href="#dinner">Dinner</a>
-  <a href="#snacks">Snacks</a>
-  <a href="#foods">Foods</a>
-  <a href="#supplements">Supplements</a>
-  <a href="#camp">Camp Guide</a>
-  <a href="#appetite">Appetite</a>
+  <div class="nav-inner">
+    <div class="nav-logo">Athlete Nutrition</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#meal-plan">Meal Plan</a>
+      <a href="#hydration">Hydration</a>
+      <a href="#sleep">Sleep</a>
+      <a href="#xc-morning">Morning XC</a>
+      <a href="#morning-lifting">Morning Lifting</a>
+      <a href="#competition-days">Race &amp; Match Days</a>
+      <a href="#breakfast">Breakfast</a>
+      <a href="#lunch">Lunch</a>
+      <a href="#dinner">Dinner</a>
+      <a href="#snacks">Snacks</a>
+      <a href="#foods">Foods</a>
+      <a href="#supplements">Supplements</a>
+      <a href="#camp">Camp Guide</a>
+      <a href="#appetite">Appetite</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -1223,5 +1282,34 @@ footer strong { color: var(--teal); }
   <span style="opacity:0.6;margin-top:0.4rem;display:block;">Wrestle hard. Eat right. Sleep more.</span>
 </footer>
 
+<script>
+// Hamburger toggle
+const toggle = document.getElementById('navToggle');
+const links  = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('open');
+  links.classList.toggle('open');
+});
+// Close menu when a link is clicked (mobile)
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    toggle.classList.remove('open');
+    links.classList.remove('open');
+  });
+});
+// Active link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('nav a');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
 </body>
 </html>
