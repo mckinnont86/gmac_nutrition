@@ -45,7 +45,7 @@ body {
 /* ── NAV ── */
 nav {
   position: sticky;
-  top: 2rem;
+  top: 0;
   z-index: 100;
   background: rgba(5,50,66,0.97);
   backdrop-filter: blur(8px);
@@ -90,6 +90,25 @@ nav a {
 }
 nav a:hover { color: var(--white); background: rgba(29,158,117,0.15); }
 nav a.active { color: var(--teal); font-weight: 700; }
+.nav-external {
+  color: var(--amber) !important;
+  border-left: 1px solid var(--border);
+  margin-left: 0.5rem;
+  padding-left: 0.85rem !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-external:hover { color: var(--white) !important; background: rgba(239,159,39,0.15) !important; }
+@media (max-width: 860px) {
+  .nav-external {
+    border-left: none;
+    border-top: 1px solid var(--teal);
+    margin-left: 0;
+    padding-left: 1.5rem !important;
+    color: var(--amber) !important;
+    font-weight: 700 !important;
+  }
+}
 /* Hamburger button — hidden on desktop */
 .nav-toggle {
   display: none;
@@ -521,53 +540,11 @@ footer strong { color: var(--teal); }
 .hero-badges  { animation: fadeUp 0.5s 0.3s ease both; }
 .kpi-grid     { animation: fadeUp 0.5s 0.4s ease both; }
 .hero-img-wrap { animation: fadeUp 0.6s 0.2s ease both; }
-
-/* ── MCLIFTS BANNER ── */
-.mclifts-banner {
-  background: linear-gradient(90deg, var(--navy2) 0%, #0a3d52 100%);
-  border-bottom: 1px solid var(--teal);
-  padding: 0.45rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-s);
-  position: sticky;
-  top: 0;
-  z-index: 101;
-}
-.mclifts-banner a {
-  color: var(--teal);
-  text-decoration: none;
-  font-weight: 700;
-  transition: color 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-.mclifts-banner a:hover { color: var(--white); }
-.mclifts-banner .dot {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--border);
-  display: inline-block;
-}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<div class="mclifts-banner">
-  <span>Also for G-Mac</span>
-  <span class="dot"></span>
-  <a href="https://mckinnont86.github.io/gmac_fitness" target="_blank">
-    McLifts 2026 <span style="font-size:0.85rem;">&rarr;</span>
-  </a>
-</div>
 <nav>
   <div class="nav-inner">
     <div class="nav-logo">Athlete Nutrition</div>
@@ -591,6 +568,9 @@ footer strong { color: var(--teal); }
       <a href="#camp">Camp Guide</a>
       <a href="#appetite">Appetite</a>
     </div>
+    <a href="https://mckinnont86.github.io/gmac_fitness" target="_blank" class="nav-external">
+      🏋 McLifts 2026
+    </a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
     </button>
