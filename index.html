@@ -50,34 +50,31 @@ nav {
   background: rgba(5,50,66,0.97);
   backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--teal);
-  padding: 0 1rem;
 }
 .nav-inner {
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
-  gap: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+  justify-content: space-between;
+  padding: 0 1.25rem;
 }
-.nav-inner::-webkit-scrollbar { display: none; }
 .nav-logo {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
   font-size: 1rem;
   color: var(--teal);
   white-space: nowrap;
-  padding: 0.6rem 0;
+  padding: 0.65rem 0;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   flex-shrink: 0;
-  margin-right: 0.75rem;
 }
+/* Desktop: horizontal link row */
 .nav-links {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0;
+  flex: 1;
+  margin-left: 1rem;
 }
 nav a {
   color: var(--text-s);
@@ -86,38 +83,65 @@ nav a {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.6rem 0.65rem;
+  padding: 0.55rem 0.65rem;
   white-space: nowrap;
-  flex-shrink: 0;
   transition: color 0.2s, background 0.2s;
   border-radius: 4px;
 }
 nav a:hover { color: var(--white); background: rgba(29,158,117,0.15); }
 nav a.active { color: var(--teal); font-weight: 700; }
-/* Mobile: all tabs visible, wrap to multiple rows */
-@media (max-width: 900px) {
-  nav { padding: 0 0.5rem; }
-  .nav-inner {
-    flex-wrap: wrap;
-    overflow-x: visible;
-    justify-content: flex-start;
-    padding: 0.3rem 0;
-  }
-  .nav-logo {
-    width: 100%;
-    padding: 0.4rem 0.25rem 0.2rem;
-    font-size: 0.85rem;
-  }
+/* Hamburger button — hidden on desktop */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.65rem 0;
+  margin-left: 1rem;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-s);
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+/* Mobile */
+@media (max-width: 860px) {
   .nav-links {
-    flex-wrap: wrap;
-    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: rgba(5,50,66,0.98);
+    border-top: 1px solid var(--border);
+    border-bottom: 2px solid var(--teal);
+    padding: 0.5rem 0;
+    z-index: 200;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
   }
+  .nav-links.open { display: flex; }
   nav a {
-    font-size: 0.63rem;
-    padding: 0.45rem 0.55rem;
-    letter-spacing: 0.04em;
-    border-radius: 4px;
+    font-size: 0.88rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    letter-spacing: 0.06em;
   }
+  nav a:last-child { border-bottom: none; }
+  nav a:hover { background: rgba(29,158,117,0.15); }
+  .nav-toggle { display: flex; }
 }
 
 /* ── HERO ── */
@@ -505,7 +529,7 @@ footer strong { color: var(--teal); }
 <nav>
   <div class="nav-inner">
     <div class="nav-logo">Athlete Nutrition</div>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#overview">Overview</a>
       <a href="#meal-plan">Meal Plan</a>
       <a href="#hydration">Hydration</a>
@@ -522,6 +546,9 @@ footer strong { color: var(--teal); }
       <a href="#camp">Camp Guide</a>
       <a href="#appetite">Appetite</a>
     </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
@@ -1291,14 +1318,29 @@ const observer  = new IntersectionObserver(entries => {
 sections.forEach(s => observer.observe(s));
 </script>
 <script>
-const sections = document.querySelectorAll('section[id]');
+// Hamburger toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+// Close on link tap (mobile)
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+// Active link on scroll
+const sections    = document.querySelectorAll('section[id]');
 const allNavLinks = document.querySelectorAll('nav a');
-const observer = new IntersectionObserver(entries => {
+const observer    = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       allNavLinks.forEach(a => a.classList.remove('active'));
-      const active = document.querySelector('nav a[href="#' + entry.target.id + '"]');
-      if (active) active.classList.add('active');
+      const hit = document.querySelector('nav a[href="#' + entry.target.id + '"]');
+      if (hit) hit.classList.add('active');
     }
   });
 }, { rootMargin: '-20% 0px -70% 0px' });
