@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Athlete Nutrition & Recovery Plan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Performance nutrition, hydration and recovery guide for a high-school multi-sport athlete.">
+<meta property="og:title" content="Athlete Nutrition & Recovery Plan">
+<meta property="og:description" content="Performance nutrition, hydration and recovery guide for a high-school multi-sport athlete.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#053242">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23053242'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%234fd1a5'%3ENP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,6 +34,17 @@
   --text-s: #8bbccc;
   --border: #1a5f78;
   --white:  #ffffff;
+  /* text-on-dark variants (>=4.5:1 on --card) */
+  --teal-t:   #4fd1a5;
+  --blue-t:   #8cc0f2;
+  --purple-t: #b8b3f3;
+  --red-t:    #ff9e9d;
+  --amber-t:  #f5b955;
+  /* darker fills for white text (>=4.5:1) */
+  --teal-d:   #137a5a;
+  --blue-d:   #1f6fc0;
+  --purple-d: #5e56c4;
+  --red-d:    #c13534;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,7 +79,7 @@ nav {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
   font-size: 1rem;
-  color: var(--teal);
+  color: var(--teal-t);
   white-space: nowrap;
   padding: 0.65rem 0;
   letter-spacing: 0.04em;
@@ -79,7 +97,7 @@ nav {
 nav a {
   color: var(--text-s);
   text-decoration: none;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -89,7 +107,8 @@ nav a {
   border-radius: 4px;
 }
 nav a:hover { color: var(--white); background: rgba(29,158,117,0.15); }
-nav a.active { color: var(--teal); font-weight: 700; }
+nav a.active { color: var(--teal-t); font-weight: 700; }
+nav a:focus-visible, .nav-toggle:focus-visible, .tbl-wrap:focus-visible { outline: 2px solid var(--teal-t); outline-offset: 2px; }
 /* Hamburger button — hidden on desktop */
 .nav-toggle {
   display: none;
@@ -99,8 +118,11 @@ nav a.active { color: var(--teal); font-weight: 700; }
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0.65rem 0;
+  padding: 0.65rem 0.75rem;
+  min-width: 44px;
+  min-height: 44px;
   margin-left: 1rem;
+  margin-right: -0.75rem;
 }
 .nav-toggle span {
   display: block;
@@ -167,7 +189,8 @@ nav a.active { color: var(--teal); font-weight: 700; }
   max-width: 1100px;
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr;
+  max-width: 760px;
   gap: 3rem;
   align-items: center;
   position: relative;
@@ -179,7 +202,7 @@ nav a.active { color: var(--teal); font-weight: 700; }
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--teal-t);
   margin-bottom: 1rem;
 }
 .hero h1 {
@@ -192,7 +215,7 @@ nav a.active { color: var(--teal); font-weight: 700; }
   color: var(--white);
   margin-bottom: 1.2rem;
 }
-.hero h1 span { color: var(--teal); }
+.hero h1 span { color: var(--teal-t); }
 .hero-sub {
   font-size: 1.05rem;
   color: var(--text-s);
@@ -214,7 +237,7 @@ nav a.active { color: var(--teal); font-weight: 700; }
   text-transform: uppercase;
   padding: 0.3rem 0.9rem;
   border-radius: 4px;
-  background: var(--purple);
+  background: var(--purple-d);
   color: var(--white);
 }
 .kpi-grid {
@@ -237,11 +260,11 @@ nav a.active { color: var(--teal); font-weight: 700; }
   line-height: 1.1;
 }
 .kpi-lbl {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--teal-t);
   margin-top: 0.2rem;
 }
 .hero-img-wrap {
@@ -325,18 +348,22 @@ p b { color: var(--text); }
 }
 .callout b { display: block; margin-bottom: 0.25rem; font-size: 0.9rem; letter-spacing: 0.04em; }
 .callout.teal   { border-color: var(--teal);   background: rgba(29,158,117,0.1);  color: #a8e8cf; }
-.callout.teal b { color: var(--teal); }
+.callout.teal b { color: var(--teal-t); }
 .callout.blue   { border-color: var(--blue);   background: rgba(55,138,221,0.1);  color: #aad3f5; }
-.callout.blue b { color: var(--blue); }
+.callout.blue b { color: var(--blue-t); }
 .callout.amber  { border-color: var(--amber);  background: rgba(239,159,39,0.1);  color: #f5d49a; }
-.callout.amber b { color: var(--amber); }
+.callout.amber b { color: var(--amber-t); }
 .callout.purple { border-color: var(--purple); background: rgba(127,119,221,0.12); color: #c5c1f5; }
-.callout.purple b { color: var(--purple); }
+.callout.purple b { color: var(--purple-t); }
 .callout.red    { border-color: var(--red);    background: rgba(226,75,74,0.1);   color: #f5b0af; }
-.callout.red b  { color: var(--red); }
+.callout.red b  { color: var(--red-t); }
 
 /* ── TABLES ── */
 .tbl-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 10px; border: 1px solid var(--border); }
+.tbl-hint { display: none; font-size: 0.78rem; font-weight: 600; color: var(--text-s); text-align: right; margin: 0.6rem 0 -0.6rem; letter-spacing: 0.04em; }
+.tbl-hint.show { display: block; }
+.tbl-wrap.scrolls { box-shadow: inset -14px 0 12px -10px rgba(0,0,0,0.55); }
+.tbl-wrap.scrolls.at-end { box-shadow: none; }
 table {
   width: 100%;
   border-collapse: collapse;
@@ -352,6 +379,13 @@ thead th {
   text-transform: uppercase;
   color: var(--white);
 }
+thead.th-teal   { background: var(--teal-d); }
+thead.th-blue   { background: var(--blue-d); }
+thead.th-purple { background: var(--purple-d); }
+thead.th-red    { background: var(--red-d); }
+thead.th-navy   { background: var(--navy2); }
+thead.th-amber  { background: var(--amber); }
+thead.th-amber th { color: var(--navy); }
 tbody tr:nth-child(odd)  { background: var(--card2); }
 tbody tr:nth-child(even) { background: var(--card); }
 tbody tr:hover { background: rgba(29,158,117,0.12); }
@@ -384,7 +418,7 @@ tbody td:first-child { color: var(--text); font-weight: 600; }
 }
 .card-meta {
   font-size: 0.78rem;
-  color: var(--teal);
+  color: var(--teal-t);
   font-weight: 600;
   margin-bottom: 0.4rem;
   letter-spacing: 0.04em;
@@ -407,12 +441,14 @@ tbody td:first-child { color: var(--text); font-weight: 600; }
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .meal-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
-.meal-time { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.2rem; }
+.meal-time { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-t); margin-bottom: 0.2rem; }
 .meal-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--white); text-transform: uppercase; margin-bottom: 0.3rem; }
-.meal-stats { font-size: 0.75rem; color: var(--amber); font-weight: 600; margin-bottom: 0.5rem; letter-spacing: 0.04em; }
+.meal-stats { font-size: 0.78rem; color: var(--amber-t); font-weight: 600; margin-bottom: 0.5rem; letter-spacing: 0.04em; }
 .meal-body { font-size: 0.87rem; color: var(--text-s); line-height: 1.6; }
 .meal-card.night { border-left-color: var(--purple); }
-.meal-card.night .meal-time { color: var(--purple); }
+.plan-totals { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1.2rem; margin: 1rem 0; font-size: 0.9rem; color: var(--text-s); }
+.plan-totals b { color: var(--text); }
+.meal-card.night .meal-time { color: var(--purple-t); }
 
 /* ── HYDRATION BARS ── */
 .hyd-bars { margin: 1rem 0; }
@@ -435,7 +471,7 @@ tbody td:first-child { color: var(--text); font-weight: 600; }
   align-items: center;
   justify-content: center;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -461,8 +497,8 @@ tbody td:first-child { color: var(--text); font-weight: 600; }
 .supp-row:nth-child(odd)  { background: var(--card2); }
 .supp-row:nth-child(even) { background: var(--card); }
 .supp-name { font-weight: 700; color: var(--white); font-size: 0.92rem; }
-.supp-dose { font-size: 0.82rem; color: var(--blue); font-weight: 600; }
-.supp-when { font-size: 0.82rem; color: var(--amber); }
+.supp-dose { font-size: 0.82rem; color: var(--blue-t); font-weight: 600; }
+.supp-when { font-size: 0.82rem; color: var(--amber-t); }
 .supp-why  { font-size: 0.85rem; color: var(--text-s); line-height: 1.55; grid-column: 1 / -1; padding-top: 0.2rem; }
 
 /* ── BULLETS ── */
@@ -496,7 +532,7 @@ footer {
   font-size: 0.82rem;
   letter-spacing: 0.04em;
 }
-footer strong { color: var(--teal); }
+footer strong { color: var(--teal-t); }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
@@ -548,9 +584,9 @@ footer strong { color: var(--teal); }
       <a href="#supplements">Supplements</a>
       <a href="#camp">Camp Guide</a>
       <a href="#appetite">Appetite</a>
-      <a href="https://mckinnont86.github.io/gmac_fitness" target="_blank" style="color:var(--amber);border-left:1px solid var(--border);margin-left:0.3rem;padding-left:0.9rem;">🏋 McLifts 2026</a>
+      <a href="https://mckinnont86.github.io/gmac_fitness" target="_blank" rel="noopener" style="color:var(--amber-t);border-left:1px solid var(--border);margin-left:0.3rem;padding-left:0.9rem;">🏋 McLifts 2026</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -562,23 +598,18 @@ footer strong { color: var(--teal); }
     <div class="hero-text">
       <div class="hero-eyebrow">Performance Nutrition Guide</div>
       <h1>Athlete Nutrition<br>&amp; <span>Recovery</span> Plan</h1>
-      <p class="hero-sub">Personalized for a 15-year-old multi-sport athlete — 6'3&quot;, 200 lbs, carrying one of the highest training loads in high school athletics.</p>
+      <p class="hero-sub">Personalized for a multi-sport athlete in his mid-teens — 6'4&quot;, 210 lbs, carrying one of the highest training loads in high school athletics.</p>
       <div class="hero-badges">
         <span class="badge">Wrestling</span>
         <span class="badge">Cross Country</span>
         <span class="badge">Strength Training</span>
       </div>
       <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-val">4,100</div><div class="kpi-lbl">Cal/Day</div></div>
-        <div class="kpi"><div class="kpi-val">210–250g</div><div class="kpi-lbl">Protein</div></div>
-        <div class="kpi"><div class="kpi-val">545g</div><div class="kpi-lbl">Carbs</div></div>
+        <div class="kpi"><div class="kpi-val">4,360</div><div class="kpi-lbl">Cal/Day</div></div>
+        <div class="kpi"><div class="kpi-val">~352g</div><div class="kpi-lbl">Protein</div></div>
+        <div class="kpi"><div class="kpi-val">520g</div><div class="kpi-lbl">Carbs</div></div>
         <div class="kpi"><div class="kpi-val">105g</div><div class="kpi-lbl">Fat</div></div>
         <div class="kpi"><div class="kpi-val">9–10hrs</div><div class="kpi-lbl">Sleep</div></div>
-      </div>
-    </div>
-    <div class="hero-img-wrap">
-      <div class="hero-img-circle">
-        <img src="data:image/png;base64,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" alt="Wrestling athlete">
       </div>
     </div>
   </div>
@@ -588,12 +619,12 @@ footer strong { color: var(--teal); }
 <section id="overview">
   <div class="container">
     <div class="sec-header"><div class="sec-bar" style="background:var(--teal)"></div><h2 class="sec-title">Overview &amp; Daily Targets</h2></div>
-    <p>This plan is built around one athlete: 15 years old, 6'3&quot;, 200 lbs, wrestling 5 days a week, starting cross country, and running a 6-day strength, power, and explosiveness lifting program. That is one of the highest training loads a high school athlete can carry. <br><br><b>Nutrition, hydration, and sleep are not optional support — they ARE the performance plan. Without them, training breaks the body down faster than it can rebuild.</b></p>
+    <p>This plan is built around one athlete: mid-teens, 6'4&quot;, 210 lbs, wrestling 5 days a week, starting cross country, and running a 6-day strength, power, and explosiveness lifting program. That is one of the highest training loads a high school athlete can carry. <br><br><b>Nutrition, hydration, and sleep are not optional support — they ARE the performance plan. Without them, training breaks the body down faster than it can rebuild.</b></p>
 
     <div class="sec-sub">Why every macronutrient matters</div>
-    <p><b>Protein</b> is the building block of every muscle fiber repaired after wrestling, lifting, or running. At his size and training volume, 1–1.25g per pound of bodyweight is the minimum. Falling short means the body begins cannibalizing muscle for fuel — the opposite of what he is training for. At 200 lbs, that means 200–250g daily, spread across every meal.</p>
+    <p><b>Protein</b> is the building block of every muscle fiber repaired after wrestling, lifting, or running. At his size and training volume, 1–1.25g per pound of bodyweight is the minimum. Falling short means the body begins cannibalizing muscle for fuel — the opposite of what he is training for. At 210 lbs, that means at least 210–263g daily, spread across every meal. The full meal plan below supplies about 355g, comfortably above that minimum.</p>
     <p><b>Carbohydrates</b> are the primary fuel for all three sports. Wrestling and cross country are both heavily carb-dependent, high-intensity activities. Lifting for power and explosiveness is almost entirely anaerobic — it runs on glycogen derived from carbs. Without enough carbs, performance drops, reaction time slows, and injury risk climbs. Cutting carbs to make weight is the wrong move.</p>
-    <p><b>Fat</b> is essential for hormone production — including testosterone, which drives muscle growth. Healthy fats also reduce inflammation in joints and connective tissue, critical at his training volume. At 15, he is still developing. Chronically low fat intake disrupts hormonal development and can affect height and bone density.</p>
+    <p><b>Fat</b> is essential for hormone production — including testosterone, which drives muscle growth. Healthy fats also reduce inflammation in joints and connective tissue, critical at his training volume. In his mid-teens, he is still developing. Chronically low fat intake disrupts hormonal development and can affect height and bone density.</p>
     <div class="callout teal"><b>The bottom line:</b> He needs all three macronutrients in significant quantities every single day. This is not the time to restrict any of them.</div>
     <div class="callout blue"><b>On appetite and eating this much:</b> It is completely normal to not feel hungry at times — especially after hard sessions. His stomach will need to be trained to handle this volume, and that takes 3–6 weeks. Start where he is comfortable and build up. On low-appetite days, lean on liquid calories and calorie-dense foods. See the full explanation at the bottom of this guide.</div>
   </div>
@@ -608,13 +639,13 @@ footer strong { color: var(--teal); }
       <div class="meal-card">
         <div class="meal-time">7:00 AM</div>
         <div class="meal-name">Breakfast</div>
-        <div class="meal-stats">~700 kcal &middot; ~48g protein &middot; ~82g carbs</div>
-        <div class="meal-body">Shrimp (8 oz) + rice, cucumbers, Kirkland protein milk, creatine 5g, apple or applesauce</div>
+        <div class="meal-stats">~700 kcal &middot; ~71g protein &middot; ~82g carbs</div>
+        <div class="meal-body">Shrimp (8 oz) + rice, cucumbers, 16 oz Kirkland protein milk, creatine 5g, apple or applesauce</div>
       </div>
       <div class="meal-card">
         <div class="meal-time">10:00 AM</div>
         <div class="meal-name">Mid-Morning Snack</div>
-        <div class="meal-stats">~420 kcal &middot; ~20g protein &middot; ~55g carbs</div>
+        <div class="meal-stats">~420 kcal &middot; ~41g protein &middot; ~55g carbs</div>
         <div class="meal-body">Fairlife shake, Cheez-Its, granola bar, grapes or apple slices, pistachios</div>
       </div>
       <div class="meal-card">
@@ -626,7 +657,7 @@ footer strong { color: var(--teal); }
       <div class="meal-card">
         <div class="meal-time">2:30 PM</div>
         <div class="meal-name">Pre-Workout (Post-School)</div>
-        <div class="meal-stats">~350 kcal &middot; ~20g protein &middot; ~45g carbs</div>
+        <div class="meal-stats">~350 kcal &middot; ~30g protein &middot; ~45g carbs</div>
         <div class="meal-body">Fairlife shake + Cheez-Its or granola bar + grapes or applesauce. Collagen + Ghost hydration stick in water. Light enough to train on, enough to fuel the session.</div>
       </div>
       <div class="meal-card">
@@ -639,7 +670,7 @@ footer strong { color: var(--teal); }
         <div class="meal-time">6:30 PM</div>
         <div class="meal-name">Dinner</div>
         <div class="meal-stats">~1,050 kcal &middot; ~65g protein &middot; ~132g carbs</div>
-        <div class="meal-body">Chipotle chicken, steak, shrimp, or ground beef + pasta or rice, roasted potatoes, avocado, Kirkland milk</div>
+        <div class="meal-body">Chipotle chicken, steak, shrimp, or ground beef + pasta or rice, roasted potatoes, avocado, Kirkland milk (no limit)</div>
       </div>
       <div class="meal-card">
         <div class="meal-time">8:30 PM</div>
@@ -648,12 +679,13 @@ footer strong { color: var(--teal); }
         <div class="meal-body">Ice cream (2 scoops) + cottage cheese alongside; or cereal + Kirkland milk; or apple + PB + honey</div>
       </div>
       <div class="meal-card night" style="grid-column: 1 / -1;">
-        <div class="meal-time">10:00 PM</div>
+        <div class="meal-time">9:00 PM</div>
         <div class="meal-name">Nighttime Protein Shake</div>
         <div class="meal-stats">~140 kcal &middot; ~35g protein &middot; ~0g carbs</div>
         <div class="meal-body">Clear whey protein (1 scoop) mixed with cold water = ~35g protein. On brutal days: add 1 cup cottage cheese alongside for slow-digesting casein.</div>
       </div>
     </div>
+    <div class="plan-totals"><b>Daily totals from the cards above:</b> ~4,360 kcal &middot; ~352g protein &middot; ~520g carbs. Protein counts the main items listed: Fairlife shake 30g, pistachios 6g/oz, granola bar 5g (low end), and 16 oz Kirkland milk 26g where the plan gives that amount (breakfast). Lunch milk has no set amount and dinner milk is unlimited, so those two figures leave it out; each 16 oz glass adds ~26g. The evening snack's cottage cheese isn't counted either.</div>
     <div class="callout teal"><b>Nighttime shake — the single best addition:</b> Clear whey protein mixed with cold water before bed. Clear whey is designed for water — it does not mix well with milk. Sleep is when muscle repair peaks. Going to bed without protein leaves the body with nothing to work with for 8–10 hours. Add cottage cheese alongside on hard days for casein.</div>
     <div class="callout blue"><b>The protein pairing rule:</b> Every time he grabs a snack-food item — Cheez-Its, granola bar, ice cream — something with 15g+ of protein goes with it. Fairlife shake, Kirkland milk, cottage cheese, or pistachios. Build this one habit and the whole plan runs itself.</div>
   </div>
@@ -664,24 +696,24 @@ footer strong { color: var(--teal); }
 <section id="hydration">
   <div class="container">
     <div class="sec-header"><div class="sec-bar" style="background:var(--teal)"></div><h2 class="sec-title">Hydration</h2></div>
-    <p>Hydration is the most underestimated performance variable in this plan. Dehydration of just 2% of body weight produces measurable drops in strength, reaction time, and endurance. At 200 lbs, that is only 4 pounds of water — easy to lose in a single hard practice. By the time he feels thirsty, he is already behind.</p>
+    <p>Hydration is the most underestimated performance variable in this plan. Dehydration of just 2% of body weight produces measurable drops in strength, reaction time, and endurance. At 210 lbs, that is only about 4 pounds of water — easy to lose in a single hard practice. By the time he feels thirsty, he is already behind.</p>
     <div class="hyd-bars">
       <div class="hyd-row">
-        <div class="hyd-label"><span>Single session (1 workout)</span><span style="color:var(--teal)">1 gallon (~128 oz)</span></div>
+        <div class="hyd-label"><span>Single session (1 workout)</span><span style="color:var(--teal-t)">1 gallon (~128 oz)</span></div>
         <div class="hyd-track"><div class="hyd-fill" style="width:60%;background:var(--teal)"></div></div>
       </div>
       <div class="hyd-row">
-        <div class="hyd-label"><span>2-a-day (2 workouts)</span><span style="color:var(--amber)">1.25–1.5 gallons (~160–192 oz)</span></div>
+        <div class="hyd-label"><span>2-a-day (2 workouts)</span><span style="color:var(--amber-t)">1.25–1.5 gallons (~160–192 oz)</span></div>
         <div class="hyd-track"><div class="hyd-fill" style="width:78%;background:var(--amber)"></div></div>
       </div>
       <div class="hyd-row">
-        <div class="hyd-label"><span>3-a-day (camps, pre-season)</span><span style="color:var(--red)">1.5–2 gallons (~192–256 oz)</span></div>
+        <div class="hyd-label"><span>3-a-day (camps, pre-season)</span><span style="color:var(--red-t)">1.5–2 gallons (~192–256 oz)</span></div>
         <div class="hyd-track"><div class="hyd-fill" style="width:100%;background:var(--red)"></div></div>
       </div>
     </div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Hydration (table)">
       <table>
-        <thead style="background:var(--teal)"><tr><th>Day type</th><th>Water target</th><th>Electrolytes?</th><th>Key strategy</th></tr></thead>
+        <thead class="th-teal"><tr><th>Day type</th><th>Water target</th><th>Electrolytes?</th><th>Key strategy</th></tr></thead>
         <tbody>
           <tr><td>Single session</td><td>1 gallon</td><td>Optional</td><td>16 oz on waking. Sip steadily all day. 20–24 oz during workout. Kirkland milk counts. Urine pale yellow by afternoon.</td></tr>
           <tr><td>2-a-day</td><td>1.25–1.5 gal</td><td>Required between sessions</td><td>Front-load before session 1. 20–24 oz per workout. Gatorade or Liquid IV between sessions — plain water dilutes blood sodium, causing cramps.</td></tr>
@@ -689,7 +721,7 @@ footer strong { color: var(--teal); }
         </tbody>
       </table>
     </div>
-    <div class="callout red"><b>Weight rule:</b> Never cut water weight as a regular strategy at 15. Dehydration for weigh-ins affects cognitive function, reaction time, and hormonal balance — all of which hurt performance in the match he just cut for. If weight needs to drop, do it slowly through food choices over weeks.</div>
+    <div class="callout red"><b>Weight rule:</b> Never cut water weight as a regular strategy in the mid-teens. Dehydration for weigh-ins affects cognitive function, reaction time, and hormonal balance — all of which hurt performance in the match he just cut for. If weight needs to drop, do it slowly through food choices over weeks.</div>
   </div>
 </section>
 
@@ -697,7 +729,7 @@ footer strong { color: var(--teal); }
 <section id="sleep">
   <div class="container">
     <div class="sec-header"><div class="sec-bar" style="background:var(--purple)"></div><h2 class="sec-title">Sleep</h2></div>
-    <p>Sleep is where the plan actually works. Human growth hormone — the primary signal for muscle growth and tissue repair — releases in its largest pulse during the first two hours of deep sleep. Staying up until midnight cuts off his own peak recovery window. At 15, sleep also drives height, bone density, and joint development — it cannot be made up later.</p>
+    <p>Sleep is where the plan actually works. Human growth hormone — the primary signal for muscle growth and tissue repair — releases in its largest pulse during the first two hours of deep sleep. Staying up until midnight cuts off his own peak recovery window. In the mid-teens, sleep also drives height, bone density, and joint development — it cannot be made up later.</p>
     <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin:1.2rem 0;">
       <div class="kpi" style="border-top-color:var(--purple)"><div class="kpi-val">9–10 hrs</div><div class="kpi-lbl">Minimum nightly</div></div>
       <div class="kpi" style="border-top-color:var(--teal)"><div class="kpi-val">9:30 PM</div><div class="kpi-lbl">Target bedtime</div></div>
@@ -705,25 +737,25 @@ footer strong { color: var(--teal); }
       <div class="kpi" style="border-top-color:var(--blue)"><div class="kpi-val">65–68°F</div><div class="kpi-lbl">Room temp</div></div>
     </div>
     <div class="sleep-strip">
-      <div class="sleep-phase" style="width:40%;background:var(--purple)">Deep Sleep<br>Hours 1–4</div>
-      <div class="sleep-phase" style="width:25%;background:var(--blue)">REM<br>Hours 4–6</div>
-      <div class="sleep-phase" style="width:35%;background:var(--teal)">Late REM<br>Hours 7–10</div>
+      <div class="sleep-phase" style="width:40%;background:var(--purple-d)">Deep Sleep<br>Hours 1–4</div>
+      <div class="sleep-phase" style="width:25%;background:var(--blue-d)">REM<br>Hours 4–6</div>
+      <div class="sleep-phase" style="width:35%;background:var(--teal-d)">Late REM<br>Hours 7–10</div>
     </div>
     <div class="sleep-legend">
-      <div class="sleep-leg"><div class="sleep-dot" style="background:var(--purple)"></div>Deep sleep — HGH release, muscle repair, creatine &amp; collagen do their work</div>
-      <div class="sleep-leg"><div class="sleep-dot" style="background:var(--blue)"></div>REM — technique consolidation, reaction time, movement coordination</div>
-      <div class="sleep-leg"><div class="sleep-dot" style="background:var(--teal)"></div>Late REM — injury prevention, coordination gains, elite recovery window</div>
+      <div class="sleep-leg"><div class="sleep-dot" style="background:var(--purple-d)"></div>Deep sleep — HGH release, muscle repair, creatine &amp; collagen do their work</div>
+      <div class="sleep-leg"><div class="sleep-dot" style="background:var(--blue-d)"></div>REM — technique consolidation, reaction time, movement coordination</div>
+      <div class="sleep-leg"><div class="sleep-dot" style="background:var(--teal-d)"></div>Late REM — injury prevention, coordination gains, elite recovery window</div>
     </div>
     <div class="sec-sub">Sleep Quality Checklist</div>
     <ul class="bullets">
-      <li><b>Bedtime:</b> In bed by 9:30–10:00 PM on school nights. 9:30 PM with a 6:30 AM wake-up = 9 hours minimum.</li>
+      <li><b>Bedtime:</b> In bed by 9:30 PM on school nights. 9:30 PM with a 6:30 AM wake-up = 9 hours minimum.</li>
       <li><b>Screen cutoff:</b> Phone down 30–45 min before bed. Blue light delays melatonin by up to 90 minutes.</li>
       <li><b>Room temperature:</b> 65–68°F is the optimal range for deep sleep. A fan helps — most athletes sleep hot.</li>
       <li><b>Nighttime shake:</b> Clear whey protein in cold water 30–45 min before bed. Protein synthesis runs overnight — this is the fuel for it. Add cottage cheese alongside on hard days.</li>
       <li><b>Naps on multi-session days:</b> 20–30 min between sessions is legitimate recovery. Set an alarm — stay under 30 min.</li>
       <li><b>Weekends:</b> No sleeping past 10:00 AM. An extra hour is fine; four extra hours wrecks Monday and cascades all week.</li>
     </ul>
-    <div class="callout amber"><b>The non-negotiable:</b> Supplements, protein, and training all depend on sleep to work. No amount of clear protein or creatine compensates for chronically short sleep. And at 15, cutting sleep competes with development that cannot be recovered later.</div>
+    <div class="callout amber"><b>The non-negotiable:</b> Supplements, protein, and training all depend on sleep to work. No amount of clear protein or creatine compensates for chronically short sleep. And in the mid-teens, cutting sleep competes with development that cannot be recovered later.</div>
   </div>
 </section>
 
@@ -735,15 +767,15 @@ footer strong { color: var(--teal); }
 
     <div class="sec-sub">Pre-Run Window — 6:45–7:00 AM</div>
     <div class="callout blue"><b>Pick 2–3 items from the list below — not all of them.</b> Eating everything on this list is 400–500 calories in 30 minutes before running and will cause cramping. Collagen + Ghost hydration stick and creatine in water are non-negotiable every morning. Pick one carb source from the rest based on appetite.</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Pre-Run Window — 6:45–7:00 AM (table)">
       <table>
-        <thead style="background:var(--teal)"><tr><th>What to eat/drink</th><th>Amount</th><th>Fixed or flexible?</th><th>Why</th></tr></thead>
+        <thead class="th-teal"><tr><th>What to eat/drink</th><th>Amount</th><th>Fixed or flexible?</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Collagen + Ghost hydration stick</td><td>10–15g collagen + 1 stick in 12–16 oz water</td><td><b style="color:var(--teal)">Non-negotiable</b></td><td>Running is repetitive joint-loading — ideal collagen window. Ghost hydration provides 135mg vitamin C to activate synthesis, plus electrolytes. Mix collagen directly into the drink. <b>Do NOT mix into milk.</b></td></tr>
-          <tr><td>Creatine in water</td><td>5g in 8–12 oz water</td><td><b style="color:var(--teal)">Non-negotiable</b></td><td>Hydrate coming off overnight fast. Creatine here counts as the daily dose — do not double up at breakfast.</td></tr>
-          <tr><td>Applesauce pouch or grapes</td><td>1 pouch or small handful</td><td><b style="color:var(--amber)">Pick 1 carb</b></td><td>Fastest-absorbing carbs available. No fiber to cause GI distress during running. Gets blood glucose up without sitting heavy.</td></tr>
-          <tr><td>Half a granola bar</td><td>Half a bar only</td><td><b style="color:var(--amber)">Pick 1 carb</b></td><td>Only if he needs more fuel than applesauce alone. Easy carbs, small enough to digest before the run starts.</td></tr>
-          <tr><td>8 oz Kirkland protein milk</td><td>8 oz only — not a full glass</td><td><b style="color:var(--purple)">Optional</b></td><td>~13g protein and some carbs. Fine in a small amount before running. Good swap if Fairlife is not on hand. Do not do a full 16 oz glass.</td></tr>
+          <tr><td>Collagen + Ghost hydration stick</td><td>10–15g collagen + 1 stick in 12–16 oz water</td><td><b style="color:var(--teal-t)">Non-negotiable</b></td><td>Running is repetitive joint-loading — ideal collagen window. Ghost hydration provides 135mg vitamin C to activate synthesis, plus electrolytes. Mix collagen directly into the drink. <b>Do NOT mix into milk.</b></td></tr>
+          <tr><td>Creatine in water</td><td>5g in 8–12 oz water</td><td><b style="color:var(--teal-t)">Non-negotiable</b></td><td>Hydrate coming off overnight fast. Creatine here counts as the daily dose — do not double up at breakfast.</td></tr>
+          <tr><td>Applesauce pouch or grapes</td><td>1 pouch or small handful</td><td><b style="color:var(--amber-t)">Pick 1 carb</b></td><td>Fastest-absorbing carbs available. No fiber to cause GI distress during running. Gets blood glucose up without sitting heavy.</td></tr>
+          <tr><td>Half a granola bar</td><td>Half a bar only</td><td><b style="color:var(--amber-t)">Pick 1 carb</b></td><td>Only if he needs more fuel than applesauce alone. Easy carbs, small enough to digest before the run starts.</td></tr>
+          <tr><td>8 oz Kirkland protein milk</td><td>8 oz only — not a full glass</td><td><b style="color:var(--purple-t)">Optional</b></td><td>~13g protein and some carbs. Fine in a small amount before running. Good swap if Fairlife is not on hand. Do not do a full 16 oz glass.</td></tr>
         </tbody>
       </table>
     </div>
@@ -752,30 +784,30 @@ footer strong { color: var(--teal); }
 
     <div class="sec-sub">Post-Run Breakfast — 8:15–8:45 AM</div>
     <p>This is now the most important meal of the morning. He just burned significant glycogen and his muscle protein synthesis window is fully open. Do not delay this meal. The full shrimp and rice bowl, chipotle chicken bowl, or ground beef rice bowl all land here — full portion, no shortcuts. This IS the breakfast rotation.</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Post-Run Breakfast — 8:15–8:45 AM (table)">
       <table>
-        <thead style="background:var(--teal)"><tr><th>Meal</th><th>Protein</th><th>Carbs</th><th>Notes</th></tr></thead>
+        <thead class="th-teal"><tr><th>Meal</th><th>Protein (incl. 16 oz milk)</th><th>Carbs</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>Shrimp + rice bowl</td><td>~45g</td><td>~80g</td><td>Best post-run option. Shrimp is low fat so it digests fast when the gut is still warm from exercise. Full Kirkland milk alongside.</td></tr>
-          <tr><td>Chipotle chicken + rice</td><td>~55g</td><td>~85g</td><td>Higher protein than shrimp. Good if the run was long or hard. Avocado on the side adds healthy fat now that digestion has settled.</td></tr>
-          <tr><td>Ground beef rice bowl</td><td>~58g</td><td>~80g</td><td>Most calorie-dense option. Best after a very hard or long XC effort when glycogen depletion is highest.</td></tr>
-          <tr><td>Shrimp + potato hash</td><td>~42g</td><td>~85g</td><td>Good variation. Potatoes replenish glycogen and the potassium helps with post-run muscle function. Add clear whey in water if protein feels low.</td></tr>
+          <tr><td>Shrimp + rice bowl</td><td>~71g</td><td>~80g</td><td>Best post-run option. Shrimp is low fat so it digests fast when the gut is still warm from exercise. Full 16 oz Kirkland milk alongside.</td></tr>
+          <tr><td>Chipotle chicken + rice</td><td>~81g</td><td>~85g</td><td>Higher protein than shrimp. Good if the run was long or hard. Avocado on the side adds healthy fat now that digestion has settled.</td></tr>
+          <tr><td>Ground beef rice bowl</td><td>~84g</td><td>~80g</td><td>Most calorie-dense option. Best after a very hard or long XC effort when glycogen depletion is highest.</td></tr>
+          <tr><td>Shrimp + potato hash</td><td>~68g</td><td>~85g</td><td>Good variation. Potatoes replenish glycogen and the potassium helps with post-run muscle function. Add clear whey in water (+35g) if protein feels low.</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="sec-sub">How the Rest of the Day Shifts</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="How the Rest of the Day Shifts (table)">
       <table>
-        <thead style="background:var(--navy2)"><tr><th>Meal</th><th>Normal timing</th><th>XC morning timing</th><th>Change</th></tr></thead>
+        <thead class="th-navy"><tr><th>Meal</th><th>Normal timing</th><th>XC morning timing</th><th>Change</th></tr></thead>
         <tbody>
           <tr><td>Pre-run fuel</td><td>N/A</td><td>6:45 AM</td><td>New window. Fast carbs + collagen + water only. No full meal.</td></tr>
           <tr><td>Breakfast</td><td>7:00 AM</td><td>8:15–8:45 AM</td><td>Pushed back ~90 min. Now a full recovery meal — shrimp/chicken/beef + rice + Kirkland milk. Bigger than standard.</td></tr>
           <tr><td>Mid-morning snack</td><td>10:00 AM</td><td>10:00–10:30 AM</td><td>Lighter than usual since breakfast is now later. Fairlife shake + Cheez-Its or granola bar is enough.</td></tr>
           <tr><td>Lunch</td><td>12:00 PM</td><td>12:00 PM</td><td>No change. Full lunch rotation as normal.</td></tr>
-          <tr><td>Pre/post lifting</td><td>3:30 PM</td><td>3:30 PM</td><td>No change. Collagen already taken pre-run so skip the second dose before lifting.</td></tr>
+          <tr><td>Pre/post lifting</td><td>2:30 PM pre / 4:30 PM post</td><td>2:30 PM pre / 4:30 PM post</td><td>No change. Collagen already taken pre-run so skip the second dose before lifting.</td></tr>
           <tr><td>Dinner</td><td>6:30 PM</td><td>6:30 PM</td><td>No change. Full dinner rotation.</td></tr>
-          <tr><td>Nighttime shake</td><td>10:00 PM</td><td>10:00 PM</td><td>No change. Clear whey in cold water before bed.</td></tr>
+          <tr><td>Nighttime shake</td><td>9:00 PM</td><td>9:00 PM</td><td>No change. Clear whey in cold water before bed.</td></tr>
         </tbody>
       </table>
     </div>
@@ -801,57 +833,57 @@ footer strong { color: var(--teal); }
 
     <div class="sec-sub" style="margin-top:1.2rem;">Pre-Lift Window — 7:30–8:00 AM</div>
     <div class="callout blue"><b>Pick 2–3 items from the list below — not all of them.</b> Eating everything on this list is 500+ calories in 30 minutes and is too much before lifting. Collagen + Ghost hydration stick and creatine in water are non-negotiable every morning lift day. Then pick one carb source and one protein source. With 90 minutes before a 9 AM lift, he has more time and more flexibility than a 7:30 start — the full breakfast window is available before this snack window.</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Pre-Lift Window — 7:30–8:00 AM (table)">
       <table>
-        <thead style="background:var(--blue)"><tr><th>What to eat/drink</th><th>Amount</th><th>Fixed or flexible?</th><th>Why</th></tr></thead>
+        <thead class="th-blue"><tr><th>What to eat/drink</th><th>Amount</th><th>Fixed or flexible?</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Collagen + Ghost hydration stick</td><td>10–15g collagen + 1 stick in 12–16 oz water</td><td><b style="color:var(--teal)">Non-negotiable</b></td><td>Lifting is joint-loading — ideal collagen window. Ghost hydration provides 135mg vitamin C to activate synthesis, plus electrolytes. Mix collagen directly into the drink. <b>Do NOT mix into milk.</b></td></tr>
-          <tr><td>Creatine in water</td><td>5g in 12–16 oz water</td><td><b style="color:var(--teal)">Non-negotiable</b></td><td>Hydrate coming off overnight fast. More water than pre-run since lifting is longer. Creatine here counts as the daily dose.</td></tr>
-          <tr><td>Applesauce or grapes</td><td>1 pouch or small handful</td><td><b style="color:var(--amber)">Pick 1 carb</b></td><td>Fast carbs to prime blood glucose. Easy to digest in 30 minutes. Best choice on lighter appetite mornings.</td></tr>
-          <tr><td>Granola bar or rice cakes + PB</td><td>1 bar or 2 rice cakes</td><td><b style="color:var(--amber)">Pick 1 carb</b></td><td>More carbs than applesauce — good if the session is heavy or he woke up hungrier. Peanut butter adds a small protein and fat hit.</td></tr>
-          <tr><td>8 oz Kirkland protein milk</td><td>8 oz only — not a full glass</td><td><b style="color:var(--purple)">Pick 1 protein</b></td><td>~13g protein and carbs in one drink. Good swap for Fairlife — whichever is easier to grab. Do not do a full 16 oz glass before lifting.</td></tr>
-          <tr><td>Half a Fairlife shake</td><td>Half a bottle (~15g protein)</td><td><b style="color:var(--purple)">Pick 1 protein</b></td><td>Clean protein hit before lifting — amino acids circulating during the session. Use Kirkland milk if Fairlife is not available. Not practical before running but fine before lifting.</td></tr>
+          <tr><td>Collagen + Ghost hydration stick</td><td>10–15g collagen + 1 stick in 12–16 oz water</td><td><b style="color:var(--teal-t)">Non-negotiable</b></td><td>Lifting is joint-loading — ideal collagen window. Ghost hydration provides 135mg vitamin C to activate synthesis, plus electrolytes. Mix collagen directly into the drink. <b>Do NOT mix into milk.</b></td></tr>
+          <tr><td>Creatine in water</td><td>5g in 12–16 oz water</td><td><b style="color:var(--teal-t)">Non-negotiable</b></td><td>Hydrate coming off overnight fast. More water than pre-run since lifting is longer. Creatine here counts as the daily dose.</td></tr>
+          <tr><td>Applesauce or grapes</td><td>1 pouch or small handful</td><td><b style="color:var(--amber-t)">Pick 1 carb</b></td><td>Fast carbs to prime blood glucose. Easy to digest in 30 minutes. Best choice on lighter appetite mornings.</td></tr>
+          <tr><td>Granola bar or rice cakes + PB</td><td>1 bar or 2 rice cakes</td><td><b style="color:var(--amber-t)">Pick 1 carb</b></td><td>More carbs than applesauce — good if the session is heavy or he woke up hungrier. Peanut butter adds a small protein and fat hit.</td></tr>
+          <tr><td>8 oz Kirkland protein milk</td><td>8 oz only — not a full glass</td><td><b style="color:var(--purple-t)">Pick 1 protein</b></td><td>~13g protein and carbs in one drink. Good swap for Fairlife — whichever is easier to grab. Do not do a full 16 oz glass before lifting.</td></tr>
+          <tr><td>Half a Fairlife shake</td><td>Half a bottle (~15g protein)</td><td><b style="color:var(--purple-t)">Pick 1 protein</b></td><td>Clean protein hit before lifting — amino acids circulating during the session. Use Kirkland milk if Fairlife is not available. Not practical before running but fine before lifting.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout amber"><b>What to skip before lifting:</b> A full shrimp and rice bowl, large amounts of avocado, or anything that takes 90+ minutes to digest. Lifting on a full stomach causes sluggishness, reduced power output, and sometimes nausea under heavy load. The full breakfast comes after.</div>
+    <div class="callout amber"><b>What to skip in the pre-lift window:</b> A second full meal, large amounts of avocado, or anything heavy and high in fat. The real breakfast is eaten at 7:00–7:30 AM, about 90 minutes before the lift; the 7:30–8:00 AM window is a light top-up only. Lifting on a full stomach causes sluggishness, reduced power output, and sometimes nausea under heavy load. The full recovery breakfast comes after.</div>
     <div class="callout blue"><b>Why collagen must be paired with vitamin C:</b> Collagen powder alone does not do much — vitamin C is the co-factor that triggers collagen synthesis in tendons, ligaments, and cartilage. Without it, the amino acids are absorbed but the synthesis signal never fires. Ghost hydration sticks contain 135mg of vitamin C per stick, well above the 50–100mg needed, and also replace electrolytes lost overnight — making it the most complete collagen vehicle available. Alternatives if Ghost hydration is not on hand: applesauce pouch, apple juice, or a vitamin C gummy (250–500mg). <b>Never mix collagen into milk</b> — dairy proteins (casein and whey) interfere with collagen absorption and blunt the synthesis response. Always mix collagen into the Ghost hydration drink in water.</div>
 
     <div class="sec-sub">Post-Lift Breakfast — 10:15–10:30 AM</div>
-    <p>Same structure as post-XC — this is now the most important meal of the morning. Full recovery meal, no shortcuts. The full shrimp and rice bowl, chipotle chicken, or ground beef rice bowl all land here. Full Kirkland milk alongside. Do not delay this meal past 10:30 AM.</p>
-    <div class="tbl-wrap">
+    <p>Same structure as post-XC — this is now the most important meal of the morning. Full recovery meal, no shortcuts. The full shrimp and rice bowl, chipotle chicken, or ground beef rice bowl all land here. Full 16 oz Kirkland milk alongside. Do not delay this meal past 10:30 AM.</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Post-Lift Breakfast — 10:15–10:30 AM (table)">
       <table>
-        <thead style="background:var(--blue)"><tr><th>Meal</th><th>Protein</th><th>Carbs</th><th>Notes</th></tr></thead>
+        <thead class="th-blue"><tr><th>Meal</th><th>Protein (incl. 16 oz milk)</th><th>Carbs</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>Ground beef rice bowl</td><td>~58g</td><td>~80g</td><td>Best post-lift option. High protein density replenishes amino acids depleted during lifting. Soy sauce + garlic seasoning makes this the most satisfying recovery meal.</td></tr>
-          <tr><td>Chipotle chicken + rice</td><td>~55g</td><td>~85g</td><td>Lean protein + solid carb base. Avocado on the side adds healthy fat — digestion is fine now that the session is done. Full Kirkland milk alongside.</td></tr>
-          <tr><td>Shrimp + rice bowl</td><td>~45g</td><td>~80g</td><td>Good option. Lower protein than beef or chicken so add a Fairlife shake or extra Kirkland milk to close the gap. Quick to make if rice is prepped.</td></tr>
-          <tr><td>Steak + rice (if prepped)</td><td>~65g</td><td>~80g</td><td>Best protein option post-lift. If he cooked steak the night before and it is in the fridge, slice it cold over rice — works perfectly as a recovery meal.</td></tr>
+          <tr><td>Ground beef rice bowl</td><td>~84g</td><td>~80g</td><td>Best post-lift option. High protein density replenishes amino acids depleted during lifting. Soy sauce + garlic seasoning makes this the most satisfying recovery meal.</td></tr>
+          <tr><td>Chipotle chicken + rice</td><td>~81g</td><td>~85g</td><td>Lean protein + solid carb base. Avocado on the side adds healthy fat — digestion is fine now that the session is done. Full Kirkland milk alongside.</td></tr>
+          <tr><td>Shrimp + rice bowl</td><td>~71g</td><td>~80g</td><td>Good option. Lower protein than beef or chicken so add a Fairlife shake or extra Kirkland milk to close the gap. Quick to make if rice is prepped.</td></tr>
+          <tr><td>Steak + rice (if prepped)</td><td>~91g</td><td>~80g</td><td>Best protein option post-lift. If he cooked steak the night before and it is in the fridge, slice it cold over rice — works perfectly as a recovery meal.</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="sec-sub">How the Day Shifts vs. Normal Schedule</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="How the Day Shifts vs. Normal Schedule (table)">
       <table>
-        <thead style="background:var(--navy2)"><tr><th>Meal</th><th>Normal timing</th><th>Morning lifting timing</th><th>Change</th></tr></thead>
+        <thead class="th-navy"><tr><th>Meal</th><th>Normal timing</th><th>Morning lifting timing</th><th>Change</th></tr></thead>
         <tbody>
           <tr><td>Breakfast before gym</td><td>N/A</td><td>7:00–7:30 AM</td><td>Full breakfast — shrimp + rice bowl or ground beef + rice + Kirkland milk. This is the 9 AM advantage: a real meal 90 min before lifting with time to digest fully.</td></tr>
           <tr><td>Pre-lift fuel</td><td>N/A</td><td>7:30–8:00 AM</td><td>After breakfast: collagen + Ghost hydration stick in water, creatine, pick 1 carb + 1 protein from the pre-lift menu.</td></tr>
           <tr><td>Breakfast</td><td>7:00 AM</td><td>7:00–7:30 AM (pre-lift) + 10:15–10:30 AM (post-lift)</td><td>Unique to the 9 AM schedule — he can eat a real breakfast before leaving, then a full recovery meal after. Two breakfast-sized eating occasions on lift mornings.</td></tr>
           <tr><td>Post-lift recovery</td><td>10:00 AM</td><td>10:15–10:30 AM</td><td>Full recovery meal right after the 9 AM lift — replaces the mid-morning snack. Ground beef or steak + rice + Kirkland milk.</td></tr>
           <tr><td>Lunch</td><td>12:00 PM</td><td>12:30–1:00 PM</td><td>Slightly later since the post-lift meal was at 10:30 AM. Full lunch rotation — same options.</td></tr>
-          <tr><td>Pre-wrestling / afternoon snack</td><td>3:30 PM</td><td>3:30 PM</td><td>No change. Fairlife shake + Cheez-Its. Collagen already taken pre-lift — skip the second dose.</td></tr>
+          <tr><td>Pre-wrestling / afternoon snack</td><td>2:30 PM pre / 4:30 PM post</td><td>2:30 PM pre / 4:30 PM post</td><td>No change. Fairlife shake + Cheez-Its. Collagen already taken pre-lift — skip the second dose.</td></tr>
           <tr><td>Dinner</td><td>6:30 PM</td><td>6:30 PM</td><td>No change. Full dinner rotation.</td></tr>
-          <tr><td>Nighttime shake</td><td>10:00 PM</td><td>10:00 PM</td><td>No change. Clear whey in cold water before bed.</td></tr>
+          <tr><td>Nighttime shake</td><td>9:00 PM</td><td>9:00 PM</td><td>No change. Clear whey in cold water before bed.</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="sec-sub">Morning Lifting vs. Morning XC — Side by Side</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Morning Lifting vs. Morning XC — Side by Side (table)">
       <table>
-        <thead style="background:var(--navy2)"><tr><th>Factor</th><th>Morning XC (7:30 run)</th><th>Morning Lifting (9:00 lift)</th></tr></thead>
+        <thead class="th-navy"><tr><th>Factor</th><th>Morning XC (7:30 run)</th><th>Morning Lifting (9:00 lift)</th></tr></thead>
         <tbody>
           <tr><td>Pre-activity food</td><td>Fast carbs only — applesauce, grapes, half granola bar</td><td>Full breakfast at 7:00–7:30 AM + light pre-lift snack at 7:30–8:00 AM. The 9 AM schedule allows a real meal before the gym.</td></tr>
           <tr><td>Pre-activity protein</td><td>None — causes GI distress during running</td><td>Full protein at breakfast (shrimp/beef + Kirkland milk) + optional half Fairlife pre-lift</td></tr>
@@ -875,8 +907,8 @@ footer strong { color: var(--teal); }
 
     <div class="grid2">
       <div class="card">
-        <div class="card-title" style="color:var(--amber)">2:30 PM — Pre-Workout</div>
-        <div class="card-meta">~350 kcal &middot; ~20g protein &middot; ~45g carbs</div>
+        <div class="card-title" style="color:var(--amber-t)">2:30 PM — Pre-Workout</div>
+        <div class="card-meta">~350 kcal &middot; ~30g protein &middot; ~45g carbs</div>
         <p>This is the last fuel window before training. The goal is fast-digesting carbs for immediate energy and a moderate protein hit — not a heavy meal. He has roughly 30–60 minutes before the session starts, so nothing that takes 90+ minutes to digest.</p>
         <ul class="bullets" style="margin-top:0.5rem;">
           <li><b>Fairlife shake</b> — 30g protein, ready immediately, no prep</li>
@@ -887,7 +919,7 @@ footer strong { color: var(--teal); }
         <div class="callout amber" style="margin-top:0.75rem;"><b>What to skip at 2:30:</b> Avocado, peanut butter in large amounts, a full rice bowl, or anything heavy with significant fat. These take too long to digest and will sit in the stomach during training.</div>
       </div>
       <div class="card">
-        <div class="card-title" style="color:var(--teal)">4:30 PM — Post-Workout Recovery</div>
+        <div class="card-title" style="color:var(--teal-t)">4:30 PM — Post-Workout Recovery</div>
         <div class="card-meta">~350 kcal &middot; ~30g protein &middot; ~40g carbs</div>
         <p>The recovery window opens the moment training ends. The first 30 minutes post-workout is when the body is most primed to absorb protein and carbs — muscle protein synthesis peaks here and glycogen replenishment is fastest. Do not skip this window or push it to dinner.</p>
         <ul class="bullets" style="margin-top:0.5rem;">
@@ -901,9 +933,9 @@ footer strong { color: var(--teal); }
     </div>
 
     <div class="sec-sub" style="margin-top:1.2rem;">2:30 vs 4:30 — What Changes and What Stays the Same</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="2:30 vs 4:30 — What Changes and What Stays the Same (table)">
       <table>
-        <thead style="background:var(--amber)"><tr><th>Factor</th><th>2:30 PM Pre-Workout</th><th>4:30 PM Post-Workout</th></tr></thead>
+        <thead class="th-amber"><tr><th>Factor</th><th>2:30 PM Pre-Workout</th><th>4:30 PM Post-Workout</th></tr></thead>
         <tbody>
           <tr><td>Goal</td><td>Fuel the session — energy available during training</td><td>Start recovery — protein synthesis and glycogen replenishment</td></tr>
           <tr><td>Protein source</td><td>Fairlife shake (30g)</td><td>Fairlife shake (30g) — can add 8 oz Kirkland milk alongside</td></tr>
@@ -929,24 +961,24 @@ footer strong { color: var(--teal); }
     <div id="race-day" style="scroll-margin-top:80px" class="sec-sub">Cross Country Race Day — Saturday 5K (Morning Start)</div>
     <p>A 5K is a high-intensity, 16–22 minute all-out effort. The body burns heavily through glycogen stores in a very short window. The goal is to arrive with full glycogen, sharp blood glucose, and a completely empty gut. The night before is where the race is won or lost nutritionally.</p>
 
-    <p class="sec-sub" style="color:var(--teal);font-size:1rem;margin:1rem 0 0.5rem;">Friday — Race Prep Day</p>
-    <div class="tbl-wrap">
+    <p class="sec-sub" style="color:var(--teal-t);font-size:1rem;margin:1rem 0 0.5rem;">Friday — Race Prep Day</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Friday — Race Prep Day (table)">
       <table>
-        <thead style="background:var(--teal)"><tr><th>Time</th><th>What to eat</th><th>Why</th></tr></thead>
+        <thead class="th-teal"><tr><th>Time</th><th>What to eat</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Breakfast</td><td>Normal breakfast rotation — shrimp + rice or chipotle chicken + rice + Kirkland milk</td><td>Normal training day breakfast. Keep carbs high all day Friday to top off glycogen stores.</td></tr>
           <tr><td>Lunch</td><td>Rice bowl or wrap — lean protein + white rice + Kirkland milk. Larger portion than usual.</td><td>Increase carb volume at lunch. White rice digests cleanly and stores as muscle glycogen overnight.</td></tr>
           <tr><td>Dinner (6:00–6:30 PM)</td><td>Pasta or white rice + chicken or shrimp (not steak or fatty beef) + Kirkland milk. No avocado, no heavy fat.</td><td>Pre-race carb load. Avoid heavy fat Friday night — it slows digestion and causes GI distress during Saturday's race. Lean protein only.</td></tr>
           <tr><td>Evening snack (8:00 PM)</td><td>Applesauce + granola bar + Kirkland milk. Skip ice cream this night.</td><td>One more carb hit before bed. Keep it simple and low-fat.</td></tr>
-          <tr><td>Nighttime (9:30–10:00 PM)</td><td>Clear whey in cold water. In bed by 9:30 PM.</td><td>Sleep is part of race prep. 9–10 hours is the target. Early bedtime is non-negotiable.</td></tr>
+          <tr><td>Nighttime (9:00 PM)</td><td>Clear whey in cold water. In bed by 9:30 PM.</td><td>Sleep is part of race prep. 9–10 hours is the target. Early bedtime is non-negotiable.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p class="sec-sub" style="color:var(--teal);font-size:1rem;margin:1rem 0 0.5rem;">Saturday — Race Day</p>
-    <div class="tbl-wrap">
+    <p class="sec-sub" style="color:var(--teal-t);font-size:1rem;margin:1rem 0 0.5rem;">Saturday — Race Day</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Saturday — Race Day (table)">
       <table>
-        <thead style="background:var(--teal)"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
+        <thead class="th-teal"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Wake up (2–3 hrs pre-race)</td><td>16 oz water immediately. Check urine — should be pale yellow.</td><td>Hydration status going into the race. Dark yellow = drink more before eating anything.</td></tr>
           <tr><td>Pre-race meal (2–2.5 hrs before)</td><td>White rice or plain pasta (1–1.5 cups cooked) + 4–6 oz chicken or shrimp + applesauce + 8 oz Kirkland milk</td><td>Enough time to digest fully. Carbs top up blood glucose, lean protein keeps amino acids available. Low fat, low fiber — nothing that sits heavy or causes GI distress mid-race.</td></tr>
@@ -966,34 +998,35 @@ footer strong { color: var(--teal); }
 
     <!-- WRESTLING DUAL -->
     <div id="dual-match" style="scroll-margin-top:80px;margin-top:2rem;" class="sec-sub">Wrestling Dual — Weeknight, No Weight Cut</div>
-    <p>A weeknight dual with no weight cut is the most forgiving competition scenario — he can eat and hydrate normally. The focus is on being sharp, fully fueled, and not carrying a heavy stomach onto the mat. This plan assumes a 6:00–7:00 PM dual start.</p>
-    <div class="tbl-wrap">
+    <p>A weeknight dual with no weight cut is the most forgiving competition scenario — he can eat and hydrate normally. The focus is on being sharp, fully fueled, and not carrying a heavy stomach onto the mat. Varsity duals start at 7:00 PM. Last food is a small meal at 5:00 PM, then a Honey Stinger about 30 minutes before his match.</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Wrestling Dual — Weeknight, No Weight Cut (table)">
       <table>
-        <thead style="background:var(--blue)"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
+        <thead class="th-blue"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Breakfast</td><td>Full breakfast rotation — shrimp + rice or ground beef + rice + Kirkland milk + creatine</td><td>Normal full breakfast. Carbs high, protein high. Fuels the school day and sets up the evening match.</td></tr>
           <tr><td>Mid-morning snack</td><td>Fairlife shake + Cheez-Its or granola bar + pistachios</td><td>Keep protein flowing. Do not skip — it keeps blood glucose stable through the afternoon.</td></tr>
-          <tr><td>Lunch</td><td>Full lunch rotation — rice bowl or wrap + Kirkland milk. Slightly larger carb portion than usual.</td><td>Increase carbs at lunch. White rice or pasta gives glycogen for the match without feeling heavy by 6 PM.</td></tr>
-          <tr><td>2:30–3:00 PM (pre-match window)</td><td>Fairlife shake + applesauce + Cheez-Its. Collagen + Ghost hydration stick in water.</td><td>Last real fuel window before the dual. 2.5–3 hours before a 6 PM match is ideal. Collagen + Ghost hydration here protects joints for the match.</td></tr>
-          <tr><td>5:00 PM (90 min before)</td><td>Applesauce pouch or grapes + 8 oz water only</td><td>Light fast carbs to top up blood glucose. Nothing heavy this close to competition.</td></tr>
-          <tr><td>5:30 PM (60 min before)</td><td>8–12 oz Ghost hydration or water. No more food.</td><td>Hydration only. Stomach should be quiet. Sipping Ghost hydration maintains electrolytes.</td></tr>
-          <tr><td>During dual (if waiting)</td><td>Grapes, applesauce, or Gatorade during breaks only</td><td>If gap between warmup and match is 20+ minutes, a small fast carb keeps blood glucose up. Skip if under 20 minutes.</td></tr>
-          <tr><td>Within 20 min post-dual</td><td>Fairlife shake + Gatorade or Ghost hydration</td><td>Recovery window opens immediately. Drink both even if not hungry.</td></tr>
-          <tr><td>Post-dual dinner (7:30–8:30 PM)</td><td>Ground beef or steak + white rice or pasta + Kirkland milk + avocado</td><td>Full recovery dinner. Ground beef or steak provides highest protein density for overnight repair.</td></tr>
-          <tr><td>10:00 PM</td><td>Clear whey in cold water + cottage cheese alongside</td><td>Competition days demand the full nighttime stack. Cottage cheese casein keeps amino acids available all night.</td></tr>
+          <tr><td>Lunch</td><td>Full lunch rotation — rice bowl or wrap + Kirkland milk. Slightly larger carb portion than usual.</td><td>Increase carbs at lunch. White rice or pasta gives glycogen for the match without feeling heavy by 7 PM.</td></tr>
+          <tr><td>3:00–3:30 PM (after school)</td><td>Fairlife shake + Cheez-Its. Collagen + Ghost hydration stick in water.</td><td>Light top-up after school, 90 minutes before the last meal. Collagen + Ghost hydration here protects joints and starts the hydration for the match.</td></tr>
+          <tr><td>5:00 PM (last meal, 2 hrs before)</td><td>1 cup cooked white rice + 3 oz chicken + applesauce</td><td>Last food before the dual. Low fat, low fiber, digests in time. Carbs fill the tank; a small amount of lean protein keeps it steady.</td></tr>
+          <tr><td>5:30 PM – warm-up</td><td>Water or Ghost hydration, sipped. No more food.</td><td>Hydration only. Stomach should be quiet by warm-ups.</td></tr>
+          <tr><td>~30 min before his match</td><td>1 Honey Stinger</td><td>Quick carbs right before he wrestles. Time it to his match, not the 7:00 start — if he's later in the lineup, wait.</td></tr>
+          <tr><td>During dual (if waiting)</td><td>Water or Ghost hydration; Gatorade sips if the wait is long</td><td>Keep fluids up between the start and his match. No food beyond the Honey Stinger.</td></tr>
+          <tr><td>Within 20 min post-match</td><td>Fairlife shake + Gatorade or Ghost hydration</td><td>Recovery window opens immediately. Drink both even if not hungry.</td></tr>
+          <tr><td>Post-dual dinner (when home, ~8:45 PM)</td><td>Ground beef or steak + white rice or pasta + Kirkland milk (no limit) + avocado</td><td>Full recovery dinner. Ground beef or steak provides highest protein density for overnight repair.</td></tr>
+          <tr><td>With or right after dinner</td><td>Clear whey in cold water + cottage cheese alongside</td><td>Dual nights run late, so fold the nighttime stack into dinner and get to bed as soon as possible. Cottage cheese casein keeps amino acids available all night.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout blue"><b>Dual day key principle:</b> The 2:30–3:00 PM window is the last real meal — everything after that is light fast carbs and hydration only. If the dual is earlier or later than 6 PM, shift all windows proportionally. Always keep the last real food 2.5–3 hours before competition.</div>
+    <div class="callout blue"><b>Dual day key principle:</b> Last food is the 5:00 PM rice, chicken and applesauce, 2 hours before the 7:00 PM start. After that it's hydration only, plus one Honey Stinger about 30 minutes before his match. If the start time changes, keep the last meal 2 hours before it.</div>
 
     <!-- WRESTLING TOURNAMENT -->
     <div id="tournament" style="scroll-margin-top:80px;margin-top:2rem;" class="sec-sub">Wrestling Tournament — Saturday, No Weight Cut</div>
     <p>A Saturday tournament is the most demanding competition scenario. Multiple matches across the day means burning hard, waiting, burning hard again. The challenge is staying fueled between matches without eating so much he feels heavy going back out. In-tournament fueling between matches is where most athletes make or break their later-round performance.</p>
 
-    <p class="sec-sub" style="color:var(--purple);font-size:1rem;margin:1rem 0 0.5rem;">Friday — Tournament Prep Day</p>
-    <div class="tbl-wrap">
+    <p class="sec-sub" style="color:var(--purple-t);font-size:1rem;margin:1rem 0 0.5rem;">Friday — Tournament Prep Day</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Friday — Tournament Prep Day (table)">
       <table>
-        <thead style="background:var(--purple)"><tr><th>Time</th><th>What to eat</th><th>Why</th></tr></thead>
+        <thead class="th-purple"><tr><th>Time</th><th>What to eat</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>All of Friday</td><td>Increase white rice and pasta at every meal. Keep fat moderate — not eliminated, just not heavy.</td><td>Full glycogen going into a multi-match day is essential. Multiple matches burn far more than a single race.</td></tr>
           <tr><td>Dinner (6:00–6:30 PM)</td><td>Pasta or white rice + chicken or shrimp + Kirkland milk. Larger portion. Skip heavy fat.</td><td>Pre-tournament carb load. Lean protein, high carbs, low fat. Digestive system needs to be clear by Saturday morning.</td></tr>
@@ -1003,10 +1036,10 @@ footer strong { color: var(--teal); }
       </table>
     </div>
 
-    <p class="sec-sub" style="color:var(--purple);font-size:1rem;margin:1rem 0 0.5rem;">Saturday — Tournament Day</p>
-    <div class="tbl-wrap">
+    <p class="sec-sub" style="color:var(--purple-t);font-size:1rem;margin:1rem 0 0.5rem;">Saturday — Tournament Day</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Saturday — Tournament Day (table)">
       <table>
-        <thead style="background:var(--purple)"><tr><th>Time / Situation</th><th>What to eat/drink</th><th>Why</th></tr></thead>
+        <thead class="th-purple"><tr><th>Time / Situation</th><th>What to eat/drink</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Wake up (2–3 hrs pre-tournament)</td><td>16 oz water + creatine. Check hydration.</td><td>Starting even slightly dehydrated compounds badly by match 3 or 4.</td></tr>
           <tr><td>Pre-tournament breakfast (2–2.5 hrs before first match)</td><td>White rice or pasta + chicken or shrimp (4–6 oz) + applesauce + 8 oz Kirkland milk</td><td>Enough time to fully digest. Low fat, low fiber. Same logic as XC pre-race meal — gut must be settled.</td></tr>
@@ -1033,16 +1066,16 @@ footer strong { color: var(--teal); }
 <section id="breakfast">
   <div class="container">
     <div class="sec-header"><div class="sec-bar" style="background:var(--teal)"></div><h2 class="sec-title">Breakfast Rotation</h2></div>
-    <p>Breakfast is built entirely around what he already eats — shrimp and rice. Most athletes start the day with sugar-heavy cereal and bonk by mid-morning. He starts with 40–55g of protein and a full carb base, sustaining energy through classes and setting muscle protein synthesis running from the moment he wakes up. The rice cooker is the key tool: cook a full pot the night before. Breakfast becomes a 5-minute reheat, not a cooking project.</p>
-    <div class="tbl-wrap">
+    <p>Breakfast is built entirely around what he already eats — shrimp and rice. Most athletes start the day with sugar-heavy cereal and bonk by mid-morning. He starts with roughly 70–105g of protein (counting the 16 oz Kirkland milk and any shake) and a full carb base, sustaining energy through classes and setting muscle protein synthesis running from the moment he wakes up. The rice cooker is the key tool: cook a full pot the night before. Breakfast becomes a 5-minute reheat, not a cooking project.</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Breakfast Rotation (table)">
       <table>
-        <thead style="background:var(--teal)"><tr><th>Option</th><th>Protein</th><th>Carbs</th><th>What's in it</th></tr></thead>
+        <thead class="th-teal"><tr><th>Option</th><th>Protein (everything listed)</th><th>Carbs</th><th>What's in it</th></tr></thead>
         <tbody>
-          <tr><td>Shrimp + rice bowl (go-to)</td><td>~45g</td><td>~80g</td><td>8 oz shrimp in butter + garlic, 2 cups white rice, sliced cucumbers, 16 oz Kirkland milk, creatine 5g, honeycrisp apple or applesauce</td></tr>
-          <tr><td>Chipotle chicken + rice</td><td>~55g</td><td>~85g</td><td>8 oz chipotle-seasoned chicken, 2 cups white rice, sliced avocado, honeycrisp apple, 16 oz Kirkland milk</td></tr>
-          <tr><td>Shrimp + potato hash</td><td>~42g</td><td>~85g</td><td>6 oz shrimp, 2 cups diced potatoes pan-fried in butter, applesauce, 16 oz Kirkland milk, clear whey protein shake in cold water</td></tr>
-          <tr><td>Ground beef rice bowl</td><td>~58g</td><td>~80g</td><td>8 oz 90/10 ground beef with soy sauce + garlic, 2 cups white rice, cucumbers, 16 oz Kirkland milk</td></tr>
-          <tr><td>Chicken nuggets + rice</td><td>~38g</td><td>~90g</td><td>12–15 air-fried nuggets, 2 cups white rice, applesauce, Kirkland milk, Fairlife shake alongside to hit protein target</td></tr>
+          <tr><td>Shrimp + rice bowl (go-to)</td><td>~71g</td><td>~80g</td><td>8 oz shrimp in butter + garlic, 2 cups white rice, sliced cucumbers, 16 oz Kirkland milk, creatine 5g, honeycrisp apple or applesauce</td></tr>
+          <tr><td>Chipotle chicken + rice</td><td>~81g</td><td>~85g</td><td>8 oz chipotle-seasoned chicken, 2 cups white rice, sliced avocado, honeycrisp apple, 16 oz Kirkland milk</td></tr>
+          <tr><td>Shrimp + potato hash</td><td>~103g</td><td>~85g</td><td>6 oz shrimp, 2 cups diced potatoes pan-fried in butter, applesauce, 16 oz Kirkland milk, clear whey protein shake in cold water</td></tr>
+          <tr><td>Ground beef rice bowl</td><td>~84g</td><td>~80g</td><td>8 oz 90/10 ground beef with soy sauce + garlic, 2 cups white rice, cucumbers, 16 oz Kirkland milk</td></tr>
+          <tr><td>Chicken nuggets + rice</td><td>~68g + milk</td><td>~90g</td><td>12–15 air-fried nuggets, 2 cups white rice, applesauce, Kirkland milk, Fairlife shake alongside to hit protein target</td></tr>
         </tbody>
       </table>
     </div>
@@ -1054,10 +1087,10 @@ footer strong { color: var(--teal); }
 <section id="lunch">
   <div class="container">
     <div class="sec-header"><div class="sec-bar" style="background:var(--amber)"></div><h2 class="sec-title">Lunch Rotation</h2></div>
-    <p>Lunch is the mid-day anchor at ~950 calories and ~60g of protein. It needs to carry him through the afternoon and into training without feeling heavy. The rotation below covers three formats — rice bowls, wraps, and lunch meat plates — so he has variety without needing to think hard about what to eat. Kirkland milk is the constant at every lunch.</p>
-    <div class="tbl-wrap">
+    <p>Lunch is the mid-day anchor at ~950 calories and ~60g of protein before the Kirkland milk (16 oz adds ~26g). It needs to carry him through the afternoon and into training without feeling heavy. The rotation below covers three formats — rice bowls, wraps, and lunch meat plates — so he has variety without needing to think hard about what to eat. Kirkland milk is the constant at every lunch.</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Lunch Rotation (table)">
       <table>
-        <thead style="background:var(--amber)"><tr><th>Meal</th><th>Format</th><th>Protein</th><th>What's in it</th></tr></thead>
+        <thead class="th-amber"><tr><th>Meal</th><th>Format</th><th>Protein</th><th>What's in it</th></tr></thead>
         <tbody>
           <tr><td>Ground beef rice bowl</td><td>Rice bowl</td><td>~62g</td><td>8–10 oz 90/10 ground beef seasoned with soy sauce + garlic over 2.5 cups white rice. Sliced cucumbers or grapes. Kirkland milk.</td></tr>
           <tr><td>Chipotle chicken rice bowl</td><td>Rice bowl</td><td>~58g</td><td>8 oz chipotle chicken over 2.5 cups white rice. Sliced avocado. Applesauce or grapes. Kirkland milk.</td></tr>
@@ -1080,9 +1113,9 @@ footer strong { color: var(--teal); }
   <div class="container">
     <div class="sec-header"><div class="sec-bar" style="background:var(--blue)"></div><h2 class="sec-title">Dinner Rotation</h2></div>
     <p>Dinner is the largest meal of the day at ~1,050 calories. It refuels glycogen stores depleted during afternoon training and provides the bulk of evening protein heading into overnight recovery. All eight dinners are under 15 minutes to make and built entirely from foods he already eats. Steak is added as a high-protein, high-creatine option — excellent for heavy lifting days. No meal should repeat more than twice a week.</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Dinner Rotation (table)">
       <table>
-        <thead style="background:var(--blue)"><tr><th>Meal</th><th>Protein</th><th>Carbs</th><th>How to make it</th></tr></thead>
+        <thead class="th-blue"><tr><th>Meal</th><th>Protein</th><th>Carbs</th><th>How to make it</th></tr></thead>
         <tbody>
           <tr><td>Chipotle chicken + rice + avocado</td><td>~55g</td><td>~120g</td><td>Season chicken with chipotle powder, garlic, cumin, salt. Pan-sear 8 min. Serve over 2–3 cups rice with sliced avocado and Kirkland milk.</td></tr>
           <tr><td>Ground beef rice bowl</td><td>~60g</td><td>~115g</td><td>Brown 8–10 oz 90/10 beef, drain fat, season with soy sauce + garlic powder + salt. Serve over 2.5 cups rice. Kirkland milk alongside.</td></tr>
@@ -1142,9 +1175,9 @@ footer strong { color: var(--teal); }
   <div class="container">
     <div class="sec-header"><div class="sec-bar" style="background:var(--navy2);border:1px solid var(--teal)"></div><h2 class="sec-title">What Every Food Does For Him</h2></div>
     <p>Every food in this plan was chosen because it fits his preferences AND serves a specific performance function. Understanding why each food is here makes the choices automatic rather than forced.</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="What Every Food Does For Him (table)">
       <table>
-        <thead style="background:var(--navy2)"><tr><th>Food</th><th>What it does</th><th>Notes</th></tr></thead>
+        <thead class="th-navy"><tr><th>Food</th><th>What it does</th><th>Notes</th></tr></thead>
         <tbody>
           <tr><td>Shrimp</td><td>~45g protein per 8 oz, very low fat</td><td>Best protein-per-calorie food in the plan. Cooks in 3–4 min. Ideal on weigh-in days when fat should be lower.</td></tr>
           <tr><td>Ground beef 90/10</td><td>~55g protein per 8 oz, moderate fat</td><td>Most calorie-dense meal he makes. Iron supports oxygen transport for cross country. Best dinner anchor.</td></tr>
@@ -1187,7 +1220,7 @@ footer strong { color: var(--teal); }
       <div class="supp-row">
         <div class="supp-name">Creatine monohydrate</div>
         <div class="supp-dose">5g daily</div>
-        <div class="supp-when">Every morning in Kirkland milk</div>
+        <div class="supp-when">Every morning — in water or Kirkland milk (one 5g dose; on morning-training days take it pre-session in water)</div>
         <div class="supp-why">Increases phosphocreatine stores in muscle, which regenerates ATP faster during explosive efforts. Directly improves power output in wrestling takedowns, lifting maxes, and sprint starts. Reduces recovery time between high-intensity efforts. Consistency is more important than timing. Expect 2–4 lbs water weight gain in week 1 — creatine draws water into muscle cells, which is a good sign.</div>
       </div>
       <div class="supp-row">
@@ -1199,7 +1232,7 @@ footer strong { color: var(--teal); }
       <div class="supp-row">
         <div class="supp-name">Clear whey protein</div>
         <div class="supp-dose">1 scoop (~35g)</div>
-        <div class="supp-when">Before bed in cold water</div>
+        <div class="supp-when">~9:00 PM, before bed, in cold water</div>
         <div class="supp-why">Clear whey is specifically designed to mix with water — it does not combine well with milk and will clump or taste off. Mix with cold water for the cleanest result. On brutal training days, drink it alongside 1 cup of cottage cheese, which provides slow-digesting casein that releases amino acids throughout the night.</div>
       </div>
       <div class="supp-row">
@@ -1211,7 +1244,7 @@ footer strong { color: var(--teal); }
       <div class="supp-row">
         <div class="supp-name">Magnesium glycinate</div>
         <div class="supp-dose">200–400mg</div>
-        <div class="supp-when">Before bed — same time as clear whey</div>
+        <div class="supp-when">Before bed (~9:00 PM) — same time as clear whey</div>
         <div class="supp-why">The most impactful addition after creatine. Magnesium depletes heavily through sweat and is critical for muscle relaxation, reducing cramping, and sleep depth. Most athletes at his training volume are chronically low without knowing it. The glycinate form absorbs best and is easiest on the stomach. Taken before bed it meaningfully improves deep sleep quality — which directly determines how much HGH is released overnight and how fast he recovers.</div>
       </div>
       <div class="supp-row">
@@ -1224,7 +1257,7 @@ footer strong { color: var(--teal); }
         <div class="supp-name">Fish oil (omega-3)</div>
         <div class="supp-dose">2–3g EPA+DHA daily</div>
         <div class="supp-when">With lunch or dinner</div>
-        <div class="supp-why">Strong evidence for reducing exercise-induced inflammation, supporting joint health, and improving cardiovascular efficiency — all directly relevant for wrestling, cross country, and heavy lifting simultaneously. He gets some naturally from salmon in the dinner rotation but not enough to hit therapeutic levels. Works cumulatively over weeks, not immediately.</div>
+        <div class="supp-why">Strong evidence for reducing exercise-induced inflammation, supporting joint health, and improving cardiovascular efficiency — all directly relevant for wrestling, cross country, and heavy lifting simultaneously. The dinner rotation alone does not reach therapeutic levels. Works cumulatively over weeks, not immediately.</div>
       </div>
       <div class="supp-row">
         <div class="supp-name">Curcumin (turmeric) + black pepper</div>
@@ -1233,8 +1266,8 @@ footer strong { color: var(--teal); }
         <div class="supp-why">The anti-inflammatory case is real for a wrestler dealing with repetitive joint loading across three sports. Plain turmeric powder has very poor absorption — it requires piperine (black pepper extract) to be bioavailable, or a liposomal formulation. A quality curcumin + piperine supplement taken daily reduces systemic inflammation cumulatively over weeks. Not an immediate fix but a meaningful long-term addition at his training volume.</div>
       </div>
     </div>
-    <div class="callout blue"><b>Daily timing summary:</b> Creatine at breakfast. Collagen + Ghost hydration stick in water 30–60 min pre-workout. Fairlife shake mid-morning or post-workout. Clear whey in cold water + magnesium glycinate before bed. Vitamin D3 and fish oil with lunch or dinner. Curcumin with dinner. These stack together to cover every aspect of performance, recovery, and development.</div>
-  <div class="callout amber"><b>What to hold off on for now:</b> Beta-alanine has modest endurance evidence but causes harmless tingling and is not a priority over the additions above. Zinc is likely covered by his regular steak and ground beef intake. Caffeine-based pre-workouts are worth avoiding at 15 — they mask fatigue signals he needs to listen to, can affect sleep if timing is off, and interfere with development. Vitamin C supplementation is already covered by the Ghost hydration stick with collagen.</div>
+    <div class="callout blue"><b>Daily timing summary:</b> Creatine 5g every morning — at breakfast, or pre-session in water on morning-training days (one dose only). Collagen + Ghost hydration stick in water 30–60 min pre-workout. Fairlife shake mid-morning or post-workout. Clear whey in cold water + magnesium glycinate before bed. Vitamin D3 and fish oil with lunch or dinner. Curcumin with dinner. These stack together to cover every aspect of performance, recovery, and development.</div>
+  <div class="callout amber"><b>What to hold off on for now:</b> Beta-alanine has modest endurance evidence but causes harmless tingling and is not a priority over the additions above. Zinc is likely covered by his regular steak and ground beef intake. Caffeine-based pre-workouts are worth avoiding in the mid-teens — they mask fatigue signals he needs to listen to, can affect sleep if timing is off, and interfere with development. Vitamin C supplementation is already covered by the Ghost hydration stick with collagen.</div>
   </div>
 </section>
 
@@ -1245,9 +1278,9 @@ footer strong { color: var(--teal); }
     <p>Wrestling camps, pre-season intensives, and any day with three or more training sessions are the highest-demand situations in this plan. Nutrition and hydration failures on these days create a recovery debt that affects the next 2–3 days of training. Preparation starts the night before.</p>
 
     <div class="sec-sub">What to Pack — Camp Bag Essentials</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="What to Pack — Camp Bag Essentials (table)">
       <table>
-        <thead style="background:var(--red)"><tr><th>Item</th><th>Qty/day</th><th>Purpose</th></tr></thead>
+        <thead class="th-red"><tr><th>Item</th><th>Qty/day</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr><td>Fairlife protein shake</td><td>2–3</td><td>No refrigeration needed for hours. Complete protein between sessions. Non-negotiable.</td></tr>
           <tr><td>Cheez-Its (individual sleeves)</td><td>2–3</td><td>Fast carbs, easy on stomach. Pair with Fairlife for a complete window meal.</td></tr>
@@ -1264,9 +1297,9 @@ footer strong { color: var(--teal); }
     </div>
 
     <div class="sec-sub">Camp Day Schedule</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Camp Day Schedule (table)">
       <table>
-        <thead style="background:var(--red)"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
+        <thead class="th-red"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Wake up</td><td>16–24 oz water + creatine 5g</td><td>Rehydrate after overnight fast before any activity begins.</td></tr>
           <tr><td>Pre-session 1 (30–60 min before)</td><td>Collagen + Ghost hydration stick in water (or applesauce as backup vitamin C), granola bar</td><td>Connective tissue prep + fast carb fuel. Mix collagen into the Ghost hydration drink, not into milk. Do not train fasted at camp.</td></tr>
@@ -1284,9 +1317,9 @@ footer strong { color: var(--teal); }
     <div class="callout red"><b>Most important camp rule:</b> Never go into session 2 or 3 without eating something and drinking electrolytes between sessions. The body is in deficit by then — training on empty at that point is training for injury, not improvement.</div>
 
     <div class="sec-sub">90-Minute Lunch Break — Drilling Session Ahead</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="90-Minute Lunch Break — Drilling Session Ahead (table)">
       <table>
-        <thead style="background:var(--purple)"><tr><th>Phase</th><th>What to eat/drink</th><th>Why</th></tr></thead>
+        <thead class="th-purple"><tr><th>Phase</th><th>What to eat/drink</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>First 15 min (right after session ends)</td><td>16–24 oz water or Gatorade + electrolyte packet immediately</td><td>Rehydrate before eating anything. Depleted electrolytes blunt digestion — replenish first.</td></tr>
           <tr><td>Minutes 15–30 (recovery window)</td><td>Fairlife shake + Cheez-Its or granola bar</td><td>~350 kcal, 30g protein, fast carbs. Gets protein synthesis started and tops up glycogen without sitting heavy.</td></tr>
@@ -1308,23 +1341,23 @@ footer strong { color: var(--teal); }
     </ul>
     <div class="sec-sub">Single Extended Session Camp — 9:00 AM to 12:00 PM (3 Hours)</div>
     <p>A single 3-hour session changes the approach entirely from a multi-session day. With 90 minutes of lead time before the 9 AM start, he has room for a full breakfast — not just a snack. The preparation starts the night before and the most critical window after the session is the first 30 minutes of recovery.</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Single Extended Session Camp — 9:00 AM to 12:00 PM (3 Hours) (table)">
       <table>
-        <thead style="background:var(--purple)"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
+        <thead class="th-purple"><tr><th>Time</th><th>What to eat/drink</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Night before (6:30 PM dinner)</td><td>Large pasta or rice + protein + Kirkland milk + clear whey at 10 PM</td><td>Glycogen stores need to be full going into a 3-hour session. This cannot be built the morning of — it starts the night before.</td></tr>
+          <tr><td>Night before (6:30 PM dinner)</td><td>Large pasta or rice + protein + Kirkland milk + clear whey at 9 PM</td><td>Glycogen stores need to be full going into a 3-hour session. This cannot be built the morning of — it starts the night before.</td></tr>
           <tr><td>Wake up ~7:00–7:30 AM</td><td>16 oz water + creatine 5g immediately</td><td>Rehydrate after 8–9 hours without water. Creatine counts as the daily dose here.</td></tr>
           <tr><td>7:00–7:30 AM (full pre-session meal)</td><td>Full breakfast — shrimp + rice bowl or ground beef rice bowl + 16 oz Kirkland milk + apple or applesauce</td><td>With 90 minutes before the 9 AM start he has time for a real meal. Full breakfast, full portion — this is the biggest difference from a 30-minute morning training window.</td></tr>
           <tr><td>8:00–8:15 AM (collagen window)</td><td>Ghost hydration stick + 10–15g collagen in 12–16 oz cold water</td><td>Lands squarely in the 30–60 min pre-session window. Do NOT mix collagen into milk. Sip additional water after this until the session begins.</td></tr>
           <tr><td>8:30–8:45 AM (optional top-up)</td><td>Half a granola bar or applesauce pouch — only if hungry</td><td>Only if the breakfast felt light. Nothing heavy. If the breakfast was solid, skip entirely.</td></tr>
           <tr><td>During session — Hour 1 (9:00–10:00 AM)</td><td>20–24 oz Gatorade or Ghost hydration — sip continuously</td><td>Electrolytes from the first whistle, not just when he feels tired. Glycogen is being burned heavily from the start.</td></tr>
           <tr><td>During session — ~60 min mark</td><td>Applesauce pouch or small handful of grapes at any break</td><td>Fast carbs to sustain blood glucose through hours 2 and 3. This is the window most athletes skip and then bonk in the third hour.</td></tr>
-          <tr><td>During session — Hours 2–3 (10:00 AM–12:00 PM)</td><td>Another 20–24 oz Gatorade or electrolyte drink</td><td>By hour two glycogen is depleting and sodium is dropping. Electrolyte drink — not plain water. Total fluid across session: 32–40 oz of electrolyte drink.</td></tr>
+          <tr><td>During session — Hours 2–3 (10:00 AM–12:00 PM)</td><td>Another 20–24 oz Gatorade or electrolyte drink</td><td>By hour two glycogen is depleting and sodium is dropping. Electrolyte drink — not plain water. Total fluid across session: 40–48 oz of electrolyte drink.</td></tr>
           <tr><td>12:00 PM (within 15–20 min of finish)</td><td>Fairlife shake immediately + applesauce or grapes</td><td>Recovery starts within 15–20 minutes of the session ending, not when convenient. The first 30 minutes is the highest-priority protein window of the day.</td></tr>
           <tr><td>12:30–1:00 PM (full recovery lunch)</td><td>Ground beef or chipotle chicken + large bowl of white rice + 16 oz Kirkland milk + avocado</td><td>800–1,000 kcal recovery meal. Do not delay past 1:00 PM — every 30 minutes of delay is lost recovery.</td></tr>
-          <tr><td>3:30 PM (mid-afternoon)</td><td>Fairlife shake + Cheez-Its or pistachios + Kirkland milk</td><td>Normal afternoon snack window. The body needs to keep refueling even after a big lunch.</td></tr>
+          <tr><td>3:30 PM (mid-afternoon)</td><td>Fairlife shake + Cheez-Its or pistachios + Kirkland milk</td><td>Afternoon snack (no afternoon session on a camp day, so this replaces the 2:30/4:30 training windows). The body needs to keep refueling even after a big lunch.</td></tr>
           <tr><td>6:30 PM (dinner)</td><td>Full dinner rotation — steak, shrimp, ground beef, or chicken + rice or pasta + avocado + Kirkland milk</td><td>Full dinner as normal. On a 3-hour session day prioritize steak or ground beef — highest protein density for overnight repair.</td></tr>
-          <tr><td>10:00 PM (nighttime)</td><td>Clear whey in cold water + 1 cup cottage cheese alongside</td><td>Non-negotiable after a 3-hour session. Cottage cheese adds slow-digesting casein so amino acids are available all night during peak repair.</td></tr>
+          <tr><td>9:00 PM (nighttime)</td><td>Clear whey in cold water + 1 cup cottage cheese alongside</td><td>Non-negotiable after a 3-hour session. Cottage cheese adds slow-digesting casein so amino acids are available all night during peak repair.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1344,14 +1377,14 @@ footer strong { color: var(--teal); }
     <p>Hard exercise — especially high-intensity wrestling and lifting — suppresses appetite through a direct hormonal mechanism. Exercise triggers the release of peptide YY and GLP-1, both of which signal fullness and suppress hunger. The harder the session, the stronger the suppression, and it can last 1–2 hours after training ends. This means the times he most needs to eat are often the exact times he least wants to. The need for fuel is still there — the hunger signal just gets delayed.</p>
 
     <div class="sec-sub">Why the Stomach Needs to Be Trained</div>
-    <p>4,100 calories a day is a significant volume of food — more than most adults eat, and substantially more than his body has been used to. The stomach is a muscle. It stretches and adapts over time, but jumping straight to the full plan will cause discomfort: bloating, feeling uncomfortably full mid-meal, or even mild nausea. None of that means something is wrong. This adaptation takes <b>3–6 weeks</b> of consistent higher-volume eating. After that window, most athletes find their appetite catches up and they actually start feeling hungry at meal times.</p>
+    <p>About 4,360 calories a day is a significant volume of food — more than most adults eat, and substantially more than his body has been used to. The stomach is a muscle. It stretches and adapts over time, but jumping straight to the full plan will cause discomfort: bloating, feeling uncomfortably full mid-meal, or even mild nausea. None of that means something is wrong. This adaptation takes <b>3–6 weeks</b> of consistent higher-volume eating. After that window, most athletes find their appetite catches up and they actually start feeling hungry at meal times.</p>
 
     <div class="sec-sub">How to Build Up Without Forcing It</div>
-    <p>Start at the current comfort level and add one meal or snack per week rather than trying to hit 4,100 calories from day one. The nighttime shake and the mid-morning snack are the easiest first additions — they don't require sitting down to a big plate of food. Add those first, get comfortable for a week, then add the next thing.</p>
+    <p>Start at the current comfort level and add one meal or snack per week rather than trying to hit 4,360 calories from day one. The nighttime shake and the mid-morning snack are the easiest first additions — they don't require sitting down to a big plate of food. Add those first, get comfortable for a week, then add the next thing.</p>
 
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="How to Build Up Without Forcing It (table)">
       <table>
-        <thead style="background:var(--teal)"><tr><th>Situation</th><th>What to do</th><th>Why it works</th></tr></thead>
+        <thead class="th-teal"><tr><th>Situation</th><th>What to do</th><th>Why it works</th></tr></thead>
         <tbody>
           <tr><td>Appetite is low after practice</td><td>Fairlife shake + Kirkland milk + handful of pistachios</td><td>~350 kcal, 55g protein, requires almost no effort. Liquid calories bypass the fullness signal better than solid food when appetite is suppressed.</td></tr>
           <tr><td>Stomach feels full but calories are short</td><td>Shift to calorie-dense foods: PB, avocado, Kirkland milk, pistachios</td><td>These pack significant calories into small portions. A tablespoon of PB + glass of Kirkland milk = 250 calories with almost no volume.</td></tr>
@@ -1375,7 +1408,7 @@ footer strong { color: var(--teal); }
   <strong>Athlete Nutrition &amp; Recovery Plan</strong> &nbsp;&middot;&nbsp; Performance Nutrition Guide &nbsp;&middot;&nbsp; June 2026<br>
   <span style="opacity:0.6;margin-top:0.4rem;display:block;">Wrestle hard. Eat right. Sleep more.</span>
   <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;">
-    Also for G-Mac: <a href="https://mckinnont86.github.io/gmac_fitness" style="color:var(--teal);text-decoration:none;font-weight:600;" target="_blank">McLifts 2026 &rarr;</a>
+    Also for G-Mac: <a href="https://mckinnont86.github.io/gmac_fitness" style="color:var(--teal-t);text-decoration:none;font-weight:600;" target="_blank" rel="noopener">McLifts 2026 &rarr;</a>
   </div>
 </footer>
 
@@ -1383,16 +1416,19 @@ footer strong { color: var(--teal); }
 // Hamburger toggle
 const toggle = document.getElementById('navToggle');
 const links  = document.getElementById('navLinks');
-toggle.addEventListener('click', () => {
-  toggle.classList.toggle('open');
-  links.classList.toggle('open');
+function setMenu(open) {
+  toggle.classList.toggle('open', open);
+  links.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+// Close menu when a link is clicked, on Escape, or on an outside tap (mobile)
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
 });
-// Close menu when a link is clicked (mobile)
-links.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    toggle.classList.remove('open');
-    links.classList.remove('open');
-  });
+document.addEventListener('click', e => {
+  if (links.classList.contains('open') && !e.target.closest('nav')) setMenu(false);
 });
 // Active link on scroll
 const sections = document.querySelectorAll('section[id]');
@@ -1407,35 +1443,28 @@ const observer  = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-30% 0px -60% 0px' });
 sections.forEach(s => observer.observe(s));
-</script>
-<script>
-// Hamburger toggle
-const navToggle = document.getElementById('navToggle');
-const navLinks  = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => {
-  navToggle.classList.toggle('open');
-  navLinks.classList.toggle('open');
+// Sideways-scroll cue for wide tables
+const wraps = Array.from(document.querySelectorAll('.tbl-wrap'));
+wraps.forEach(w => {
+  const hint = document.createElement('div');
+  hint.className = 'tbl-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  hint.textContent = 'Swipe sideways for more \u2192';
+  w.parentNode.insertBefore(hint, w);
+  w._hint = hint;
+  w.addEventListener('scroll', () => updateWrap(w), { passive: true });
 });
-// Close on link tap (mobile)
-navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    navToggle.classList.remove('open');
-    navLinks.classList.remove('open');
-  });
-});
-// Active link on scroll
-const sections    = document.querySelectorAll('section[id]');
-const allNavLinks = document.querySelectorAll('nav a');
-const observer    = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      allNavLinks.forEach(a => a.classList.remove('active'));
-      const hit = document.querySelector('nav a[href="#' + entry.target.id + '"]');
-      if (hit) hit.classList.add('active');
-    }
-  });
-}, { rootMargin: '-20% 0px -70% 0px' });
-sections.forEach(s => observer.observe(s));
+function updateWrap(w) {
+  const over = w.scrollWidth > w.clientWidth + 1;
+  const atEnd = w.scrollLeft + w.clientWidth >= w.scrollWidth - 2;
+  w.classList.toggle('scrolls', over);
+  w.classList.toggle('at-end', over && atEnd);
+  w._hint.classList.toggle('show', over && !atEnd);
+}
+function updateAll() { wraps.forEach(updateWrap); }
+window.addEventListener('resize', updateAll);
+window.addEventListener('load', updateAll);
+updateAll();
 </script>
 </body>
 </html>
